@@ -50,7 +50,7 @@ export default async function ShowsPage() {
 
   return (
     <div className="wrap section space-y-12">
-      <section>
+      <section className="reveal">
         <span className="eyebrow">Live</span>
         <h1 className="h1 mt-4">Upcoming shows</h1>
         <p className="lede mt-4">
@@ -63,16 +63,16 @@ export default async function ShowsPage() {
       </section>
 
       {upcoming.length === 0 ? (
-        <p className="text-sm muted">
+        <p className="text-sm muted reveal">
           No upcoming shows scheduled yet.{" "}
           <Link href="/book" className="underline">Book the collective</Link> for your event.
         </p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
           {upcoming.map((show) => (
             <div
               key={show.id}
-              className="border border-[var(--line)] bg-[var(--color-paper)] p-5 transition-colors hover:border-[var(--color-forest)]"
+              className="border border-[var(--line)] bg-[var(--color-paper)] p-5 transition-colors hover:border-[var(--color-forest)] hover:bg-ink hover:text-white"
             >
               <h3 className="display text-lg">{show.name}</h3>
               <p className="text-sm muted mb-2">{parseDate(show.date)}</p>
@@ -92,9 +92,9 @@ export default async function ShowsPage() {
       )}
 
       {past.length > 0 && (
-        <section>
+        <section className="reveal">
           <h2 className="h3 mb-4">Past shows</h2>
-          <ul className="divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)] text-sm">
+          <ul className="divide-y divide-[var(--line-soft)] border-y border-[var(--line-soft)] text-sm reveal-stagger">
             {past.map((show) => (
               <li key={show.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                 <span className="font-medium">{show.name}</span>

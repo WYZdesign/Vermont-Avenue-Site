@@ -46,7 +46,7 @@ export function VideoEmbed({
     <button
       type="button"
       onClick={() => setActive(true)}
-      className="group relative block aspect-video w-full overflow-hidden border border-[var(--line)] bg-ink"
+      className="video-embed group relative block aspect-video w-full overflow-hidden border border-[var(--line)] bg-ink"
       aria-label={`Play ${title}`}
     >
       <Image
@@ -57,14 +57,14 @@ export function VideoEmbed({
         className="object-cover opacity-90 transition-opacity group-hover:opacity-100"
       />
       <span className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[rgba(11,11,11,0.78)] text-white transition-transform group-hover:scale-110">
+        <span className="play-icon flex h-14 w-14 items-center justify-center rounded-full bg-[rgba(11,11,11,0.78)] text-white transition-transform group-hover:scale-110">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path d="M6 3.5v13l11-6.5z" />
           </svg>
         </span>
       </span>
       {isPlaylist && (
-        <span className="absolute bottom-3 right-3 text-[0.58rem] uppercase tracking-[0.12em] bg-[rgba(11,11,11,0.8)] text-white px-2 py-1 rounded">
+        <span className="absolute bottom-3 right-3 text-[0.58rem] uppercase tracking-[0.12em] bg-[rgba(11,11,11,0.8)] text-white px-2 py-1 rounded transition-transform group-hover:scale-105">
           Playlist
         </span>
       )}

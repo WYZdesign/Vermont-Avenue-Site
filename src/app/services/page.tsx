@@ -57,7 +57,7 @@ export default async function ServicesPage() {
 
       <section className="section">
         <div className="wrap">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
             {acts.map((act) => (
               <ActCard key={act.slug} act={act} />
             ))}
@@ -69,7 +69,7 @@ export default async function ServicesPage() {
         <div className="wrap">
           <SectionLabel>Pricing</SectionLabel>
           <h2 className="h2 mt-5">Transparent starting rates.</h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
             {[
               { title: djTitle, desc: djDesc, pricing: djPricing, slug: "dj" },
               { title: bandTitle, desc: bandDesc, pricing: bandPricing, slug: "full-band" },
@@ -78,7 +78,7 @@ export default async function ServicesPage() {
               <Link
                 key={svc.slug}
                 href={"/services/" + svc.slug}
-                className="card flex flex-col border border-[var(--line)] bg-bone p-6 hover:border-forest hover:bg-ink hover:text-white transition-colors"
+                className="pricing-card card flex flex-col border border-[var(--line)] bg-bone p-6"
               >
                 <span className="text-[0.6rem] font-semibold uppercase tracking-[0.24em] card-muted">{svc.title}</span>
                 <h3 className="h3 mt-2">{svc.title}</h3>
@@ -101,7 +101,7 @@ export default async function ServicesPage() {
         <div className="wrap">
           <SectionLabel>How it works</SectionLabel>
           <h2 className="h2 mt-5">Simple from the first message.</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3 reveal-stagger">
             {steps.map((step, index) => (
               <div key={step.title} className="border-t border-[var(--line)] pt-5">
                 <span className="text-[0.62rem] uppercase tracking-[0.24em] text-forest">
@@ -116,7 +116,7 @@ export default async function ServicesPage() {
       </section>
 
       <section className="section">
-        <div className="wrap flex flex-col items-start justify-between gap-8 border border-[var(--line)] bg-[var(--color-paper)] p-8 md:flex-row md:items-center md:p-12">
+        <div className="wrap flex flex-col items-start justify-between gap-8 border border-[var(--line)] bg-[var(--color-paper)] p-8 md:flex-row md:items-center md:p-12 reveal">
           <div>
             <SectionLabel>Bookings</SectionLabel>
             <h2 className="h2 mt-4">

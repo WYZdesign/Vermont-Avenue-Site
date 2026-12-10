@@ -31,7 +31,7 @@ export default async function AboutPage() {
       />
 
       <section className="section">
-        <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] reveal-stagger">
           <div className="duotone relative aspect-[4/5] w-full border border-[var(--line)]">
             <Image
               src={c["about.story.image"]}
@@ -48,12 +48,12 @@ export default async function AboutPage() {
               <br />
               <span className="serif text-forest">People always.</span>
             </h2>
-            <div className="mt-6 space-y-5 text-[rgba(11,11,11,0.72)]">
+            <div className="mt-6 space-y-5 text-[rgba(11,11,11,0.72)] reveal-stagger">
               <p>{c["about.body.1"]}</p>
               <p>{c["about.body.2"]}</p>
               <p>{c["about.founder"]}</p>
             </div>
-            <Link href="/book" className="btn mt-8">
+            <Link href="/book" className="btn mt-8 reveal">
               Work with us
             </Link>
           </div>
@@ -61,11 +61,11 @@ export default async function AboutPage() {
       </section>
 
       <section className="section-tight border-y border-[var(--line)] bg-[var(--color-paper)]">
-        <div className="wrap grid gap-12 md:grid-cols-2">
+        <div className="wrap grid gap-12 md:grid-cols-2 reveal-stagger">
           <div>
             <SectionLabel>The collective</SectionLabel>
             <h2 className="h3 mt-4">The players.</h2>
-            <ul className="mt-6 space-y-2.5 text-sm text-[rgba(11,11,11,0.72)]">
+            <ul className="mt-6 space-y-2.5 text-sm text-[rgba(11,11,11,0.72)] reveal-stagger">
               {about.credits.map((credit) => (
                 <li key={credit} className="border-b border-[var(--line-soft)] pb-2.5">
                   {credit}
@@ -75,14 +75,14 @@ export default async function AboutPage() {
           </div>
           <div>
             <SectionLabel>Where we record</SectionLabel>
-            <ul className="mt-6 space-y-2.5 text-sm text-[rgba(11,11,11,0.72)]">
+            <ul className="mt-6 space-y-2.5 text-sm text-[rgba(11,11,11,0.72)] reveal-stagger">
               {about.studios.map((studio) => (
                 <li key={studio} className="border-b border-[var(--line-soft)] pb-2.5">
                   {studio}
                 </li>
               ))}
             </ul>
-            <div className="mt-10">
+            <div className="mt-10 reveal">
               <SectionLabel>The mission</SectionLabel>
               <p className="mt-4 text-sm leading-relaxed text-[rgba(11,11,11,0.72)]">
                 {c["about.mission"]}
@@ -93,7 +93,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="section">
-        <div className="wrap flex flex-col items-start justify-between gap-8 border border-[var(--line)] bg-[var(--color-paper)] p-8 md:flex-row md:items-center md:p-12">
+        <div className="wrap flex flex-col items-start justify-between gap-8 border border-[var(--line)] bg-[var(--color-paper)] p-8 md:flex-row md:items-center md:p-12 reveal">
           <div>
             <SectionLabel>Work with us</SectionLabel>
             <h2 className="h2 mt-4">

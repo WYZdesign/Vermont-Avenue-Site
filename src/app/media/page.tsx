@@ -30,7 +30,7 @@ export default function MediaPage() {
         }
         intro="Videos, live footage, photos, and the whole visual archive. Watch, scroll, and follow."
       >
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 text-reveal">
           <a
             href={YOUTUBE_CHANNEL_URL}
             target="_blank"
@@ -58,11 +58,11 @@ export default function MediaPage() {
         </div>
       </PageHero>
 
-      <section className="section">
+      <section className="section reveal">
         <div className="wrap">
           <SectionLabel>Videos</SectionLabel>
           <h2 className="h2 mt-5">On the channel.</h2>
-          <div className="mt-10 max-w-4xl">
+          <div className="mt-10 max-w-4xl reveal">
             <VideoEmbed id={ytPlaylistId} title="Vermont Avenue Records — All Videos" isPlaylist />
           </div>
         </div>
@@ -70,11 +70,11 @@ export default function MediaPage() {
 
       <GalleryContent />
 
-      <section className="section-tight">
+      <section className="section-tight reveal">
         <div className="wrap">
           <SectionLabel>Social</SectionLabel>
           <h2 className="h2 mt-5">Follow the label.</h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
             {socialProfiles.map((profile) => (
               <a
                 key={profile.label}

@@ -40,11 +40,11 @@ export default function BookPage() {
       />
 
       <section className="section">
-        <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
+        <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] reveal-stagger">
+          <div className="reveal">
             <SectionLabel>How it works</SectionLabel>
             <h2 className="h2 mt-5">Three steps.</h2>
-            <ol className="mt-8 space-y-6">
+            <ol className="mt-8 space-y-6 reveal-stagger">
               {steps.map((step, index) => (
                 <li key={step.title} className="border-t border-[var(--line)] pt-4">
                   <span className="text-[0.62rem] uppercase tracking-[0.24em] text-forest">
@@ -60,7 +60,7 @@ export default function BookPage() {
             </p>
           </div>
 
-          <div className="border border-[var(--line)] bg-[var(--color-paper)] p-6 md:p-8">
+          <div className="border border-[var(--line)] bg-[var(--color-paper)] p-6 md:p-8 reveal">
             <SectionLabel>Request</SectionLabel>
             <h2 className="h3 mt-4">Tell us about the event.</h2>
             <p className="mt-2 text-sm text-[rgba(11,11,11,0.66)]">

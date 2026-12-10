@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 export function SectionLabel({ children }: { children: ReactNode }) {
-  return <span className="eyebrow">{children}</span>;
+  return <span className="eyebrow section-label">{children}</span>;
 }
 
 export function PageHero({
@@ -16,13 +16,13 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="dark relative overflow-hidden">
+    <section className="dark relative overflow-hidden page-hero">
       <div className="deco-sun" aria-hidden="true" />
       <div className="wrap relative section pt-20">
         <SectionLabel>{eyebrow}</SectionLabel>
-        <h1 className="h1 mt-6 max-w-5xl">{title}</h1>
-        {intro && <p className="lede mt-6 max-w-2xl">{intro}</p>}
-        {children && <div className="mt-8">{children}</div>}
+        <h1 className="h1 mt-6 max-w-5xl text-reveal-words">{title}</h1>
+        {intro && <p className="lede mt-6 max-w-2xl text-reveal">{intro}</p>}
+        {children && <div className="mt-8 text-reveal">{children}</div>}
       </div>
     </section>
   );

@@ -38,7 +38,7 @@ export function BookingForm({ defaultAct }: { defaultAct?: string }) {
 
   if (status === "success") {
     return (
-      <div className="border border-[var(--color-forest)] bg-[var(--color-forest)] p-8 text-bone">
+      <div className="border border-[var(--color-forest)] bg-[var(--color-forest)] p-8 text-bone reveal">
         <p className="eyebrow !text-[var(--color-sage)]">Request received</p>
         <h3 className="h3 mt-4">Thanks. We&rsquo;ll be in touch.</h3>
         <p className="mt-3 max-w-md text-sm text-[rgba(244,241,232,0.75)]">
@@ -57,30 +57,30 @@ export function BookingForm({ defaultAct }: { defaultAct?: string }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="reveal-stagger grid gap-5 sm:grid-cols-2">
       <div className="sm:col-span-1">
         <label className="label" htmlFor="name">
           Name
         </label>
-        <input className="field" id="name" name="name" required autoComplete="name" />
+        <input className="field" id="name" name="name" required autoComplete="name" placeholder=" " />
       </div>
       <div className="sm:col-span-1">
         <label className="label" htmlFor="email">
           Email
         </label>
-        <input className="field" id="email" name="email" type="email" required autoComplete="email" />
+        <input className="field" id="email" name="email" type="email" required autoComplete="email" placeholder=" " />
       </div>
       <div className="sm:col-span-1">
         <label className="label" htmlFor="phone">
           Phone
         </label>
-        <input className="field" id="phone" name="phone" type="tel" autoComplete="tel" />
+        <input className="field" id="phone" name="phone" type="tel" autoComplete="tel" placeholder=" " />
       </div>
       <div className="sm:col-span-1">
         <label className="label" htmlFor="eventDate">
           Event date
         </label>
-        <input className="field" id="eventDate" name="eventDate" type="date" />
+        <input className="field" id="eventDate" name="eventDate" type="date" placeholder=" " />
       </div>
       <div className="sm:col-span-1">
         <label className="label" htmlFor="eventType">
@@ -123,7 +123,7 @@ export function BookingForm({ defaultAct }: { defaultAct?: string }) {
         <label className="label" htmlFor="guests">
           Guest count
         </label>
-        <input className="field" id="guests" name="guests" inputMode="numeric" />
+        <input className="field" id="guests" name="guests" inputMode="numeric" placeholder=" " />
       </div>
       <div className="sm:col-span-1">
         <label className="label" htmlFor="budget">
@@ -135,7 +135,7 @@ export function BookingForm({ defaultAct }: { defaultAct?: string }) {
         <label className="label" htmlFor="message">
           Tell us about the event
         </label>
-        <textarea className="field min-h-32" id="message" name="message" rows={4} />
+        <textarea className="field min-h-32" id="message" name="message" rows={4} placeholder=" " />
       </div>
 
       <div className="hidden" aria-hidden="true">
@@ -144,7 +144,7 @@ export function BookingForm({ defaultAct }: { defaultAct?: string }) {
       </div>
 
       {status === "error" && (
-        <p className="sm:col-span-2 border border-red-700/30 bg-red-700/5 px-4 py-3 text-sm text-red-800">
+        <p className="sm:col-span-2 border border-red-700/30 bg-red-700/5 px-4 py-3 text-sm text-red-800 reveal">
           {message}
         </p>
       )}

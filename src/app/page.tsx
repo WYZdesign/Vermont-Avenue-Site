@@ -49,7 +49,7 @@ export default async function HomePage() {
                 Explore services
               </Link>
             </div>
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-[var(--line-invert)] pt-6">
+            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-[var(--line-invert)] pt-6 stats-grid">
               {stats.map(([value, label]) => (
                 <div key={label}>
                   <dt className="text-[0.6rem] uppercase tracking-[0.2em] text-[rgba(244,241,232,0.5)]">
@@ -140,14 +140,14 @@ export default async function HomePage() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-5">
+          <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-5 reveal-stagger">
             {roster.map((artist) => (
               <Link
                 key={artist.name}
                 href={artist.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block"
+                className="roster-card group block"
               >
                 <div className="duotone relative aspect-square w-full border border-[var(--line)]">
                   <Image
@@ -155,7 +155,7 @@ export default async function HomePage() {
                     alt={artist.name}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                    className="object-cover"
+                    className="object-cover avatar"
                   />
                 </div>
                 <h3 className="mt-3 text-sm font-medium">{artist.name}</h3>
@@ -199,16 +199,16 @@ export default async function HomePage() {
             <SectionLabel>05 / Gallery</SectionLabel>
             <h2 className="h2 mt-5">The archive.</h2>
             <p className="lede mt-5 max-w-lg">Rehearsals, shoots, events, cover art, and videos from the Vermont Avenue collective.</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
               {featuredGallery.map((item) => (
-                <div key={item.id} className="group relative aspect-square overflow-hidden border border-[var(--line)] bg-bone">
+                <div key={item.id} className="gallery-item media-tone aspect-square overflow-hidden border border-[var(--line)] bg-bone">
                   <img
                     src={item.src}
                     alt={item.alt}
                     loading="lazy"
-                    className="w-full h-full object-cover opacity-85 transition-opacity group-hover:opacity-100"
+                    className="w-full h-full object-cover opacity-85 transition-opacity"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <div className="gallery-overlay">
                     <div>
                       <p className="text-sm font-semibold text-white">{item.title}</p>
                       <p className="text-[0.62rem] uppercase tracking-[0.14em] text-white/70">{item.category}</p>

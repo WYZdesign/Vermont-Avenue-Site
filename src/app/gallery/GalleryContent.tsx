@@ -83,7 +83,7 @@ export function GalleryContent() {
               aria-selected={activeCategory === label}
               aria-controls="gallery-panel"
               onClick={() => setActiveCategory(label as Category)}
-              className={`border px-4 py-2 text-[0.62rem] uppercase tracking-[0.14em] transition-all ${
+              className={`category-filter border px-4 py-2 text-[0.62rem] uppercase tracking-[0.14em] transition-all ${
                 activeCategory === label
                   ? "bg-ink text-white border-ink"
                   : "bg-bone border-[var(--line)] hover:border-ink/50"
@@ -103,7 +103,7 @@ export function GalleryContent() {
             {filteredImages.length} {activeCategory === "All" ? "items" : activeCategory.toLowerCase()} found
           </p>
           <div
-            className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 reveal-stagger"
             role="list"
             aria-label={`${activeCategory} gallery`}
           >
@@ -112,7 +112,7 @@ export function GalleryContent() {
                 key={item.id}
                 role="listitem"
                 onClick={() => openLightbox(item, index)}
-                className="group media-tone aspect-square cursor-zoom-in border border-[var(--line)]"
+                className="gallery-item media-tone aspect-square cursor-zoom-in border border-[var(--line)]"
               >
                 <Image
                   src={item.src}
@@ -121,6 +121,12 @@ export function GalleryContent() {
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   className="object-contain"
                 />
+                <div className="gallery-overlay">
+                  <div>
+                    <p className="text-sm font-semibold text-white">{item.title}</p>
+                    <p className="text-[0.62rem] uppercase tracking-[0.14em] text-white/70">{item.category}</p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -134,7 +140,7 @@ export function GalleryContent() {
 
       {lightboxOpen && lightboxItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(11,11,11,0.96)] p-4"
+          className="lightbox fixed inset-0 z-50 flex items-center justify-center bg-[rgba(11,11,11,0.96)] p-4 backdrop-blur-sm"
           onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
@@ -142,7 +148,7 @@ export function GalleryContent() {
         >
           <button
             onClick={closeLightbox}
-            className="absolute top-4 right-4 z-10 p-2 rounded-full bg-ink/50 hover:bg-ink text-white transition-colors"
+            className="lightbox-close absolute top-4 right-4 z-10 p-2 rounded-full bg-ink/50 hover:bg-ink text-white transition-colors"
             aria-label="Close"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -151,7 +157,7 @@ export function GalleryContent() {
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); navigateLightbox(-1); }}
-            className="absolute left-4 z-10 p-4 rounded-full bg-ink/50 hover:bg-ink text-white transition-colors hidden sm:block"
+            className="lightbox-nav absolute left-4 z-10 p-4 rounded-full bg-ink/50 hover:bg-ink text-white transition-colors hidden sm:block"
             aria-label="Previous"
           >
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -160,7 +166,7 @@ export function GalleryContent() {
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); navigateLightbox(1); }}
-            className="absolute right-4 z-10 p-4 rounded-full bg-ink/50 hover:bg-ink text-white transition-colors hidden sm:block"
+            className="lightbox-nav absolute right-4 z-10 p-4 rounded-full bg-ink/50 hover:bg-ink text-white transition-colors hidden sm:block"
             aria-label="Next"
           >
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -168,7 +174,7 @@ export function GalleryContent() {
             </svg>
           </button>
           <div
-            className="relative w-[90vw] h-[90vh] sm:w-[85vw] sm:h-[85vh]"
+            className="lightbox-content relative w-[90vw] h-[90vh] sm:w-[85vw] sm:h-[85vh]"
             onClick={(e) => e.stopPropagation()}
           >
             <Image

@@ -36,7 +36,7 @@ export default async function ReleasesPage() {
 
       <section className="section">
         <div className="wrap">
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
             {releases.map((release) => (
               <ReleaseItem key={release.url + release.cover} release={release} />
             ))}
@@ -45,7 +45,7 @@ export default async function ReleasesPage() {
       </section>
 
       <section className="section-tight border-y border-[var(--line)] bg-[var(--color-paper)]">
-        <div className="wrap flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+        <div className="wrap flex flex-col items-start justify-between gap-8 md:flex-row md:items-center reveal">
           <div>
             <SectionLabel>Listen</SectionLabel>
             <h2 className="h2 mt-4">
@@ -80,7 +80,7 @@ export default async function ReleasesPage() {
       </section>
 
       <section className="section">
-        <div className="wrap flex flex-col items-start justify-between gap-8 border border-[var(--line)] bg-[var(--color-paper)] p-8 md:flex-row md:items-center md:p-12">
+        <div className="wrap flex flex-col items-start justify-between gap-8 border border-[var(--line)] bg-[var(--color-paper)] p-8 md:flex-row md:items-center md:p-12 reveal">
           <div>
             <SectionLabel>Book the band</SectionLabel>
             <h2 className="h2 mt-4">

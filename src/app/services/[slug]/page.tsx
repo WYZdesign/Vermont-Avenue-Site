@@ -38,17 +38,17 @@ export default async function ServicePage({
 
   return (
     <>
-      <section className="dark relative overflow-hidden">
+      <section className="dark relative overflow-hidden page-hero">
         <div className="deco-sun" aria-hidden="true" />
         <div className="wrap relative grid gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
           <div className="flex flex-col justify-center">
             <SectionLabel>{act.eyebrow}</SectionLabel>
-            <h1 className="h1 mt-5 text-[clamp(2.6rem,8vw,6rem)]">{act.name}</h1>
-            <p className="lede mt-5 max-w-xl">{act.tagline}</p>
-            <p className="mt-6 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[var(--color-sage)]">
+            <h1 className="h1 mt-5 text-[clamp(2.6rem,8vw,6rem)] text-reveal-words">{act.name}</h1>
+            <p className="lede mt-5 max-w-xl text-reveal">{act.tagline}</p>
+            <p className="mt-6 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[var(--color-sage)] text-reveal">
               {priceLabel(act)}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3 text-reveal">
               <Link href="/book" className="btn">
                 Book this act
               </Link>
@@ -71,18 +71,18 @@ export default async function ServicePage({
       </section>
 
       <section className="section">
-        <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_0.9fr] reveal-stagger">
           <div>
             <SectionLabel>About the act</SectionLabel>
             <h2 className="h2 mt-5">What you get.</h2>
-            <p className="mt-5 text-[rgba(11,11,11,0.72)]">{act.description}</p>
+            <p className="mt-5 text-[rgba(11,11,11,0.72)] text-reveal">{act.description}</p>
 
-            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 reveal-stagger">
               <div>
                 <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-forest">
                   Included
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-[rgba(11,11,11,0.72)]">
+                <ul className="mt-4 space-y-2.5 text-sm text-[rgba(11,11,11,0.72)] reveal-stagger">
                   {act.includes.map((item) => (
                     <li key={item} className="border-b border-[var(--line-soft)] pb-2.5">
                       {item}
@@ -94,7 +94,7 @@ export default async function ServicePage({
                 <h3 className="text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-forest">
                   Best for
                 </h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-[rgba(11,11,11,0.72)]">
+                <ul className="mt-4 space-y-2.5 text-sm text-[rgba(11,11,11,0.72)] reveal-stagger">
                   {act.bestFor.map((item) => (
                     <li key={item} className="border-b border-[var(--line-soft)] pb-2.5">
                       {item}
@@ -105,7 +105,7 @@ export default async function ServicePage({
             </div>
           </div>
 
-          <div className="border border-[var(--line)] bg-[var(--color-paper)] p-6 md:p-8">
+          <div className="border border-[var(--line)] bg-[var(--color-paper)] p-6 md:p-8 reveal">
             <SectionLabel>Booking request</SectionLabel>
             <h2 className="h3 mt-4">Start with the date.</h2>
             <p className="mt-2 text-sm text-[rgba(11,11,11,0.66)]">
@@ -121,7 +121,7 @@ export default async function ServicePage({
       <section className="section-tight border-t border-[var(--line)] bg-[var(--color-paper)]">
         <div className="wrap">
           <SectionLabel>Also consider</SectionLabel>
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-3 reveal-stagger">
             {related.map((item) => (
               <Link
                 key={item.slug}
