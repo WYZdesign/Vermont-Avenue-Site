@@ -367,6 +367,24 @@ export type GalleryItem = {
 };
 
 export const gallery: GalleryItem[] = [
+  // Shoots — edited Lightroom picks from the Dec 7 / Nov 11-12 sessions (16 best
+  // images across the roster, scattered rather than labeled per-artist per Torree's call)
+  { id: "shoot-1", type: "image", src: "/images/gallery/shoots/shoot-01-guitar-standing.jpg", alt: "Artist standing with guitar, studio portrait", category: "shoot", title: "Studio session" },
+  { id: "shoot-2", type: "image", src: "/images/gallery/shoots/shoot-02-black-suit-seated.jpg", alt: "Seated editorial portrait in black suit", category: "shoot", title: "Studio session" },
+  { id: "shoot-3", type: "image", src: "/images/gallery/shoots/shoot-03-red-jacket-standing.jpg", alt: "Standing portrait in red jacket", category: "shoot", title: "Studio session" },
+  { id: "shoot-4", type: "image", src: "/images/gallery/shoots/shoot-04-trumpet-closeup.jpg", alt: "Dramatic close-up of trumpet player", category: "shoot", title: "Studio session" },
+  { id: "shoot-5", type: "image", src: "/images/gallery/shoots/shoot-05-trumpet-standing.jpg", alt: "Standing portrait with trumpet", category: "shoot", title: "Studio session" },
+  { id: "shoot-6", type: "image", src: "/images/gallery/shoots/shoot-06-trumpet-lowered.jpg", alt: "Standing portrait, trumpet lowered", category: "shoot", title: "Studio session" },
+  { id: "shoot-7", type: "image", src: "/images/gallery/shoots/shoot-07-peach-dress.jpg", alt: "Standing portrait in peach dress", category: "shoot", title: "Studio session" },
+  { id: "shoot-8", type: "image", src: "/images/gallery/shoots/shoot-08-black-top-jeans.jpg", alt: "Standing portrait in black top and jeans", category: "shoot", title: "Studio session" },
+  { id: "shoot-9", type: "image", src: "/images/gallery/shoots/shoot-09-cheetah-dress.jpg", alt: "Standing portrait in cheetah-print dress", category: "shoot", title: "Studio session" },
+  { id: "shoot-10", type: "image", src: "/images/gallery/shoots/shoot-10-studio-portrait.jpg", alt: "Studio standing portrait, cream sweater", category: "shoot", title: "Studio session" },
+  { id: "shoot-11", type: "image", src: "/images/gallery/shoots/shoot-11-black-dress-stool.jpg", alt: "Portrait in black dress, seated on stool", category: "shoot", title: "Studio session" },
+  { id: "shoot-12", type: "image", src: "/images/gallery/shoots/shoot-12-black-dress-fullbody.jpg", alt: "Full-body standing portrait in black dress", category: "shoot", title: "Studio session" },
+  { id: "shoot-13", type: "image", src: "/images/gallery/shoots/shoot-13-closeup-portrait.jpg", alt: "Close-up studio portrait", category: "shoot", title: "Studio session" },
+  { id: "shoot-14", type: "image", src: "/images/gallery/shoots/shoot-14-ryan-suit-headshot.jpg", alt: "Suit headshot portrait", category: "shoot", title: "Studio session" },
+  { id: "shoot-15", type: "image", src: "/images/gallery/shoots/shoot-15-ryan-suit-fullbody.jpg", alt: "Full-body standing portrait in suit", category: "shoot", title: "Studio session" },
+  { id: "shoot-16", type: "image", src: "/images/gallery/shoots/shoot-16-ryan-suit-seated.jpg", alt: "Smiling seated portrait in suit", category: "shoot", title: "Studio session" },
   // The Dante's Inferno brand assets from the shared Graphics folder
   { id: "brand-1", type: "image", src: "/images/gallery/brand-tdi-emblem.jpg", alt: "The Dante's Inferno TDI emblem", category: "brand", title: "The Dante's Inferno emblem" },
   { id: "brand-2", type: "image", src: "/images/gallery/brand-tdi-pyramid.jpg", alt: "The Dante's Inferno inverted pyramid mark", category: "brand", title: "Inverted pyramid mark" },
