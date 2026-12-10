@@ -373,23 +373,29 @@ export const gallery: GalleryItem[] = [
   { id: "shoot-2", type: "image", src: "/images/gallery/shoots/shoot-02-black-suit-seated.jpg", alt: "Seated editorial portrait in black suit", category: "shoot", title: "Studio session" },
   { id: "shoot-3", type: "image", src: "/images/gallery/shoots/shoot-03-red-jacket-standing.jpg", alt: "Standing portrait in red jacket", category: "shoot", title: "Studio session" },
   { id: "shoot-4", type: "image", src: "/images/gallery/shoots/shoot-04-trumpet-closeup.jpg", alt: "Dramatic close-up of trumpet player", category: "shoot", title: "Studio session" },
+  { id: "shoot-21", type: "image", src: "/images/gallery/shared-drive/video-frames/img6337_001.jpg", alt: "Studio session performance shot", category: "shoot", title: "Studio session" },
   { id: "shoot-5", type: "image", src: "/images/gallery/shoots/shoot-05-trumpet-standing.jpg", alt: "Standing portrait with trumpet", category: "shoot", title: "Studio session" },
   { id: "shoot-6", type: "image", src: "/images/gallery/shoots/shoot-06-trumpet-lowered.jpg", alt: "Standing portrait, trumpet lowered", category: "shoot", title: "Studio session" },
   { id: "shoot-7", type: "image", src: "/images/gallery/shoots/shoot-07-peach-dress.jpg", alt: "Standing portrait in peach dress", category: "shoot", title: "Studio session" },
   { id: "shoot-8", type: "image", src: "/images/gallery/shoots/shoot-08-black-top-jeans.jpg", alt: "Standing portrait in black top and jeans", category: "shoot", title: "Studio session" },
+  { id: "shoot-17", type: "image", src: "/images/gallery/shared-drive/video-frames/angle_adrian_001.jpg", alt: "Studio session portrait, warm light", category: "shoot", title: "Studio session" },
   { id: "shoot-9", type: "image", src: "/images/gallery/shoots/shoot-09-cheetah-dress.jpg", alt: "Standing portrait in cheetah-print dress", category: "shoot", title: "Studio session" },
   { id: "shoot-10", type: "image", src: "/images/gallery/shoots/shoot-10-studio-portrait.jpg", alt: "Studio standing portrait, cream sweater", category: "shoot", title: "Studio session" },
   { id: "shoot-11", type: "image", src: "/images/gallery/shoots/shoot-11-black-dress-stool.jpg", alt: "Portrait in black dress, seated on stool", category: "shoot", title: "Studio session" },
   { id: "shoot-12", type: "image", src: "/images/gallery/shoots/shoot-12-black-dress-fullbody.jpg", alt: "Full-body standing portrait in black dress", category: "shoot", title: "Studio session" },
+  { id: "shoot-18", type: "image", src: "/images/gallery/shared-drive/video-frames/angle_benji_001.jpg", alt: "Studio session portrait", category: "shoot", title: "Studio session" },
   { id: "shoot-13", type: "image", src: "/images/gallery/shoots/shoot-13-closeup-portrait.jpg", alt: "Close-up studio portrait", category: "shoot", title: "Studio session" },
   { id: "shoot-14", type: "image", src: "/images/gallery/shoots/shoot-14-ryan-suit-headshot.jpg", alt: "Suit headshot portrait", category: "shoot", title: "Studio session" },
   { id: "shoot-15", type: "image", src: "/images/gallery/shoots/shoot-15-ryan-suit-fullbody.jpg", alt: "Full-body standing portrait in suit", category: "shoot", title: "Studio session" },
   { id: "shoot-16", type: "image", src: "/images/gallery/shoots/shoot-16-ryan-suit-seated.jpg", alt: "Smiling seated portrait in suit", category: "shoot", title: "Studio session" },
+  { id: "shoot-23", type: "image", src: "/images/gallery/shared-drive/video-frames/rehearsal_adrian1_001.jpg", alt: "Rehearsal moment", category: "shoot", title: "Rehearsal" },
+
   // The Dante's Inferno brand assets from the shared Graphics folder
   { id: "brand-1", type: "image", src: "/images/gallery/brand-tdi-emblem.jpg", alt: "The Dante's Inferno TDI emblem", category: "brand", title: "The Dante's Inferno emblem" },
   { id: "brand-2", type: "image", src: "/images/gallery/brand-tdi-pyramid.jpg", alt: "The Dante's Inferno inverted pyramid mark", category: "brand", title: "Inverted pyramid mark" },
   { id: "brand-3", type: "image", src: "/images/gallery/brand-tdi-identity.jpg", alt: "The Dante's Inferno identity system", category: "brand", title: "Identity system" },
   { id: "brand-4", type: "image", src: "/images/gallery/brand-tdi-concepts-light.jpg", alt: "The Dante's Inferno triangle concepts", category: "brand", title: "Triangle concepts" },
+  { id: "shoot-22", type: "image", src: "/images/gallery/shared-drive/video-frames/img6337_004.jpg", alt: "Studio session performance shot", category: "shoot", title: "Studio session" },
   { id: "brand-5", type: "image", src: "/images/gallery/brand-tdi-concepts-dark.jpg", alt: "The Dante's Inferno concept exploration", category: "brand", title: "Concept exploration" },
   { id: "brand-6", type: "image", src: "/images/gallery/brand-tdi-flyer.jpg", alt: "The Dante's Inferno at the Rhythm Room, DTLA", category: "flyer", title: "Live at the Rhythm Room" },
   // Cover art
@@ -397,6 +403,7 @@ export const gallery: GalleryItem[] = [
   { id: "cover-2", type: "image", src: "/images/descent.jpg", alt: "Descent cover", category: "cover", title: "Descent" },
   { id: "cover-3", type: "image", src: "/images/grid-failure.jpg", alt: "Grid Failure cover", category: "cover", title: "Grid Failure" },
   { id: "cover-4", type: "image", src: "/images/deal-with-the-devil.jpg", alt: "Deal With the Devil cover", category: "cover", title: "Deal With the Devil" },
+  { id: "shoot-19", type: "image", src: "/images/gallery/shared-drive/video-frames/angle_candid_001.jpg", alt: "Candid studio moment", category: "shoot", title: "Studio session" },
   { id: "cover-5", type: "image", src: "/images/therapy.jpg", alt: "Therapy cover", category: "cover", title: "Therapy" },
   { id: "cover-6", type: "image", src: "/images/ryan-turn-your-heart.jpg", alt: "Turn Your Heart to Mine cover", category: "cover", title: "Turn Your Heart to Mine" },
   { id: "cover-7", type: "image", src: "/images/sophia-what-you-mean-to-me.jpg", alt: "What You Mean To Me cover", category: "cover", title: "What You Mean To Me" },
@@ -404,6 +411,7 @@ export const gallery: GalleryItem[] = [
   { id: "sd-logo-1", type: "image", src: "/images/gallery/shared-drive/BD82F921-0B1A-4C4C-930F-47066ED29A19.PNG", alt: "Vermont Avenue Records logo variant", category: "brand", title: "Logo variant" },
   { id: "sd-logo-2", type: "image", src: "/images/gallery/shared-drive/23D4D93D-A3A2-4B13-9827-2CA0B06D6079.PNG", alt: "Vermont Avenue Records logo variant", category: "brand", title: "Logo variant" },
   { id: "sd-logo-3", type: "image", src: "/images/gallery/shared-drive/004BF07F-36DE-4BFA-A0BD-B808D99E80B8.PNG", alt: "Vermont Avenue Records logo variant", category: "brand", title: "Logo variant" },
+  { id: "shoot-24", type: "image", src: "/images/gallery/shared-drive/video-frames/rehearsal_benji1_001.jpg", alt: "Rehearsal moment", category: "shoot", title: "Rehearsal" },
   { id: "sd-logo-4", type: "image", src: "/images/gallery/shared-drive/152E7178-3814-496D-B411-9020E182F452.PNG", alt: "Vermont Avenue Records logo variant", category: "brand", title: "Logo variant" },
   { id: "sd-logo-5", type: "image", src: "/images/gallery/shared-drive/ChatGPT Image Aug 4, 2026, 11_12_10 PM.png", alt: "Vermont Avenue Records AI concept logo", category: "brand", title: "AI concept logo" },
   { id: "sd-logo-6", type: "image", src: "/images/gallery/shared-drive/ChatGPT Image Aug 4, 2026, 11_19_51 PM.png", alt: "Vermont Avenue Records AI concept logo", category: "brand", title: "AI concept logo" },
@@ -415,6 +423,7 @@ export const gallery: GalleryItem[] = [
   { id: "vidframe-11", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_003.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
   { id: "vidframe-12", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_004.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
   { id: "vidframe-13", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_005.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
+  { id: "shoot-20", type: "image", src: "/images/gallery/shared-drive/video-frames/angle_dante_001.jpg", alt: "Studio session portrait", category: "shoot", title: "Studio session" },
   { id: "vidframe-14", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_006.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
   { id: "vidframe-15", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_007.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
   { id: "vidframe-16", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_008.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
@@ -430,9 +439,7 @@ export const gallery: GalleryItem[] = [
   { id: "vidframe-25", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi3325_003.jpg", alt: "Event footage frame", category: "event", title: "Event footage" },
   { id: "vidframe-26", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi3325_004.jpg", alt: "Event footage frame", category: "event", title: "Event footage" },
   { id: "vidframe-27", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi3325_005.jpg", alt: "Event footage frame", category: "event", title: "Event footage" },
-  // Shared drive video frames - MVI_5240.MP4 (podcast)
-  { id: "vidframe-28", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi5240_001.jpg", alt: "Podcast recording frame", category: "social", title: "Podcast recording" },
-  { id: "vidframe-29", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi5240_002.jpg", alt: "Podcast recording frame", category: "social", title: "Podcast recording" },
+
   // Additional video frames from more shared drive videos
   { id: "vidframe-30", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi3277_001.jpg", alt: "Event footage frame", category: "event", title: "Event footage" },
   { id: "vidframe-31", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi3284_001.jpg", alt: "Event footage frame", category: "event", title: "Event footage" },
@@ -452,17 +459,6 @@ export const gallery: GalleryItem[] = [
   { id: "sept13-12", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi_3308_001.jpg", alt: "Sept 13 session", category: "event", title: "Sept 13 live" },
   { id: "sept13-13", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi_3311_001.jpg", alt: "Sept 13 session", category: "event", title: "Sept 13 live" },
   { id: "sept13-14", type: "image", src: "/images/gallery/shared-drive/video-frames/mvi_3325_001.jpg", alt: "Sept 13 session", category: "event", title: "Sept 13 live" },
-  // Podcast studio sessions (Vids\Podcasts — MVI_5241..5246)
-  { id: "podcast-1", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5241_001.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
-  { id: "podcast-2", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5241_002.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
-  { id: "podcast-3", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5242_001.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
-  { id: "podcast-4", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5242_002.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
-  { id: "podcast-5", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5243_001.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
-  { id: "podcast-6", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5243_002.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
-  { id: "podcast-7", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5245_001.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
-  { id: "podcast-8", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5245_002.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
-  { id: "podcast-9", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5246_001.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
-  { id: "podcast-10", type: "image", src: "/images/gallery/shared-drive/video-frames/podcast_5246_002.jpg", alt: "Studio podcast session", category: "social", title: "Studio session" },
 ];
 
 export function getGalleryByCategory(category: GalleryItem["category"]) {

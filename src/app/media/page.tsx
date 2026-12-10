@@ -62,9 +62,22 @@ export default function MediaPage() {
         <div className="wrap">
           <SectionLabel>Videos</SectionLabel>
           <h2 className="h2 mt-5">On the channel.</h2>
-          <div className="mt-10 max-w-4xl reveal">
+          <p className="mt-3 text-sm text-[rgba(11,11,11,0.66)]">
+            Watch the latest releases, live sessions, and behind-the-scenes footage.
+          </p>
+          <div className="mt-8 max-w-5xl reveal">
             <VideoEmbed id={ytPlaylistId} title="Vermont Avenue Records — All Videos" isPlaylist />
           </div>
+          <p className="mt-4">
+            <a
+              href={YOUTUBE_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-arrow text-sm"
+            >
+              Watch more on YouTube
+            </a>
+          </p>
         </div>
       </section>
 
