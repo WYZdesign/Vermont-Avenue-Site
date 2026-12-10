@@ -14,7 +14,7 @@ export default function PrivacyPage() {
       <h1 className="h1 mt-4">Privacy policy</h1>
       <p className="muted mt-3 text-sm">Last updated {new Date().getFullYear()}</p>
 
-      <div className="mt-10 space-y-6 text-[0.95rem] leading-relaxed">
+      <div className="mt-14 space-y-6 text-[0.95rem] leading-relaxed">
         <p>
           Vermont Avenue Records (&quot;we&quot;, &quot;us&quot;) operates {site.url}. This policy
           explains what we collect and how we use it.

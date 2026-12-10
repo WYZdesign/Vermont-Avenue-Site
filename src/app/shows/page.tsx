@@ -50,7 +50,7 @@ export default async function ShowsPage() {
 
   return (
     <div className="wrap section space-y-12">
-      <section className="reveal">
+      <section className="reveal pb-10 md:pb-14">
         <span className="eyebrow">Live</span>
         <h1 className="h1 mt-4">Upcoming shows</h1>
         <p className="lede mt-4">

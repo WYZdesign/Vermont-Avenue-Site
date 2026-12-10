@@ -93,6 +93,11 @@ textarea {
   padding-block: clamp(3rem, 6vw, 5rem);
 }
 
+/* Breathing room between a page hero band and the section beneath it. */
+.page-hero {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
 .dark {
   background: var(--color-ink);
   color: var(--color-bone);

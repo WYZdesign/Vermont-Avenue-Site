@@ -14,7 +14,7 @@ export default function TermsPage() {
       <h1 className="h1 mt-4">Terms of use</h1>
       <p className="muted mt-3 text-sm">Last updated {new Date().getFullYear()}</p>
 
-      <div className="mt-10 space-y-6 text-[0.95rem] leading-relaxed">
+      <div className="mt-14 space-y-6 text-[0.95rem] leading-relaxed">
         <p>
           By using {site.url} you agree to these terms. If you do not agree, please do not use
           the site.
