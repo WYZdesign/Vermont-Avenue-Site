@@ -6,6 +6,7 @@ import { ReleaseItem } from "@/components/ReleaseItem";
 import { SectionLabel } from "@/components/SectionLabel";
 import { getContent } from "@/lib/content-db";
 import { acts, releases, roster, gallery, getGalleryImages } from "@/lib/content";
+import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube";
 
 const featuredActs = acts.filter((act) => act.featured);
 const featuredReleases = releases.slice(0, 4);
@@ -49,10 +50,10 @@ export default async function HomePage() {
                 Explore services
               </Link>
             </div>
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-[var(--line-invert)] pt-6 stats-grid">
+            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-3 border-t border-[var(--line-invert)] pt-6 stats-grid sm:gap-4">
               {stats.map(([value, label]) => (
-                <div key={label}>
-                  <dt className="text-[0.6rem] uppercase tracking-[0.2em] text-[rgba(244,241,232,0.5)]">
+                <div key={label} className="min-w-0">
+                  <dt className="text-[0.6rem] uppercase leading-tight tracking-[0.16em] text-[rgba(244,241,232,0.5)] sm:tracking-[0.2em]">
                     {label}
                   </dt>
                   <dd className="display mt-1 text-2xl text-bone">{value}</dd>
@@ -195,11 +196,11 @@ export default async function HomePage() {
         <div className="deco-arc -right-40 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2" aria-hidden="true" />
         <div className="deco-arc -right-24 top-1/2 h-[22rem] w-[22rem] -translate-y-1/2" aria-hidden="true" />
         <div className="wrap relative grid gap-12 py-20 lg:grid-cols-2 lg:py-28">
-          <div>
+          <div className="min-w-0">
             <SectionLabel>05 / Gallery</SectionLabel>
             <h2 className="h2 mt-5">The archive.</h2>
             <p className="lede mt-5 max-w-lg">Rehearsals, shoots, events, cover art, and videos from the Vermont Avenue collective.</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 reveal-stagger">
               {featuredGallery.map((item) => (
                 <div key={item.id} className="gallery-item media-tone aspect-square overflow-hidden border border-[var(--line)] bg-bone">
                   <img
@@ -218,15 +219,20 @@ export default async function HomePage() {
               ))}
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/gallery" className="btn">
+              <Link href="/media" className="btn">
                 View full gallery
               </Link>
-              <Link href="/watch" className="btn btn-ghost">
+              <a
+                href={YOUTUBE_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost"
+              >
                 Watch videos
-              </Link>
+              </a>
             </div>
           </div>
-          <div className="relative">
+          <div className="relative min-w-0">
             <div className="duotone relative aspect-[4/3] w-full border border-[var(--line-invert)]">
               <Image
                 src="/images/artist-ryan.jpg"

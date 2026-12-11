@@ -20,22 +20,22 @@ export function ReleaseItem({ release }: { release: Release }) {
         />
       </div>
 
-      <div className="mt-3 flex items-start justify-between gap-3">
-        <div className="min-w-0">
+      <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+        <div className="min-w-0 flex-1">
           <Link
             href={release.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-medium hover:underline"
+            className="block text-sm font-medium leading-snug hover:underline"
           >
             {release.title}
           </Link>
-          <p className="truncate text-[0.66rem] uppercase tracking-[0.14em] muted">
+          <p className="mt-0.5 text-[0.75rem] uppercase leading-snug tracking-[0.14em] muted line-clamp-2 break-words">
             {release.artist}
           </p>
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-1">
-          <span className="text-[0.66rem] muted">{release.year}</span>
+        <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
+          <span className="text-[0.7rem] muted">{release.year}</span>
           {release.embed && (
             <button
               type="button"

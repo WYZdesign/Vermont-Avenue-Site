@@ -1233,3 +1233,22 @@ footer a:hover::before {
   }
   .scroll-progress { display: none; }
 }
+
+/* ---------- touch: no sticky hover lifts ----------
+   Lift/scale hover effects only make sense with a real pointer. On touch
+   devices :hover sticks after a tap, so neutralize transforms (color and
+   tone changes still apply). */
+@media (hover: none) {
+  .card:hover,
+  .gallery-item:hover,
+  .pricing-card:hover,
+  .roster-card:hover,
+  .roster-card:hover .avatar,
+  .stats-grid div:hover dd,
+  .group:hover .duotone img,
+  .media-tone:hover img,
+  .video-embed button:hover,
+  .category-filter:not([aria-selected="true"]):hover {
+    transform: none !important;
+  }
+}
