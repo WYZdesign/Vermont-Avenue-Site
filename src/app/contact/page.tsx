@@ -45,7 +45,7 @@ export default function ContactPage() {
                   </p>
                   <a
                     href={channel.href}
-                    className="mt-1 inline-block text-sm transition-colors hover:text-forest"
+                    className="mt-1 inline-flex min-h-[44px] items-center text-sm transition-colors hover:text-forest"
                     {...(channel.href.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}

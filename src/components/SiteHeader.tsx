@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav } from "@/lib/content";
@@ -9,6 +9,21 @@ import { Logo } from "./Logo";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const menuRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    menuRef.current?.querySelector<HTMLElement>("a, button")?.focus();
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -45,6 +60,7 @@ export function SiteHeader() {
         </div>
 
         <button
+          ref={buttonRef}
           type="button"
           className="flex h-10 w-10 items-center justify-center border border-[var(--line)] lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -63,7 +79,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="border-t border-[var(--line)] bg-bone lg:hidden">
+        <div ref={menuRef} className="border-t border-[var(--line)] bg-bone lg:hidden">
           <nav className="wrap flex flex-col py-4" aria-label="Mobile">
             {nav.map((item) => (
               <Link

@@ -26,7 +26,7 @@ export function ReleaseItem({ release }: { release: Release }) {
             href={release.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="block text-sm font-medium leading-snug hover:underline"
+            className="flex min-h-[44px] items-center text-sm font-medium leading-snug hover:underline"
           >
             {release.title}
           </Link>

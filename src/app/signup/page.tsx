@@ -42,7 +42,7 @@ export default async function SignupPage() {
           </div>
           <p className="mt-6 text-sm text-[rgba(244,241,232,0.6)]">
             Already have one?{" "}
-            <Link href="/login" className="text-[var(--color-sage)] underline">
+            <Link href="/login" className="inline-flex min-h-[44px] items-center text-[var(--color-sage)] underline">
               Sign in
             </Link>
           </p>
