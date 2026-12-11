@@ -1251,4 +1251,15 @@ footer a:hover::before {
   .category-filter:not([aria-selected="true"]):hover {
     transform: none !important;
   }
+
+  /* Titles/categories would otherwise be hover-only and invisible on touch. */
+  .gallery-overlay,
+  .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+  }
+  .gallery-overlay > div,
+  .gallery-item:hover .gallery-overlay > div {
+    transform: none;
+    opacity: 1;
+  }
 }
