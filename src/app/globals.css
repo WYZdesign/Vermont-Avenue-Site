@@ -211,7 +211,9 @@ textarea {
 
 .deco-sun {
   position: absolute;
-  inset: 0;
+  /* Oversized vertically so the scroll parallax drift (ScrollFx) never
+     exposes an edge; the parent section clips it. */
+  inset: -4.5rem 0;
   pointer-events: none;
   background: repeating-conic-gradient(
     from 0deg,
@@ -496,10 +498,11 @@ textarea {
   100% { background-position: 200% 0; opacity: 0.12; }
 }
 
-/* Hover: restore full color, remove duotone, subtle scale */
+/* Hover: restore full color, remove duotone, subtle scale.
+   Scale is capped at 1.02 so a hover zoom never clips a subject. */
 .group:hover .duotone img {
   filter: saturate(1.15) contrast(1.08) brightness(1.04);
-  transform: scale(1.035);
+  transform: scale(1.02);
 }
 
 .group:hover .duotone::after,
@@ -514,7 +517,7 @@ textarea {
 /* Focus-visible for accessibility */
 .group:focus-visible .duotone img {
   filter: saturate(1.15) contrast(1.08) brightness(1.04);
-  transform: scale(1.035);
+  transform: scale(1.02);
 }
 
 .group:focus-visible .duotone::after,
@@ -725,11 +728,14 @@ textarea {
 /* ---------- media tone ----------
    50% desaturated with a green split-tone at rest. On hover the image
    snaps to full (slightly boosted) color. Images keep their true
-   proportions inside a square tile (object-cover, never stretched). */
+   proportions inside a square tile (object-contain, never cropped,
+   never stretched). The tile matte is bone paper, so the bars beside a
+   portrait or above/below a landscape read as a deliberate photo mat,
+   centered in the tile, never as empty space or a cut-off subject. */
 .media-tone {
   position: relative;
   overflow: hidden;
-  background: var(--color-forest);
+  background: var(--color-bone);
 }
 
 .media-tone img {
@@ -751,7 +757,7 @@ textarea {
 .media-tone:hover img,
 .group:hover .media-tone img {
   filter: saturate(1.18) contrast(1.08) brightness(1.04);
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 .media-tone:hover::after,
@@ -1146,7 +1152,7 @@ select.field {
   transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 .roster-card:hover .avatar {
-  transform: scale(1.05);
+  transform: scale(1.02);
   box-shadow: 0 0 0 3px var(--color-sage), 0 8px 24px -4px rgba(157, 182, 164, 0.4);
 }
 
@@ -1239,6 +1245,7 @@ footer a:hover::before {
    devices :hover sticks after a tap, so neutralize transforms (color and
    tone changes still apply). */
 @media (hover: none) {
+  .btn:hover,
   .card:hover,
   .gallery-item:hover,
   .pricing-card:hover,

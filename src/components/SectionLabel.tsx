@@ -17,7 +17,7 @@ export function PageHero({
 }) {
   return (
     <section className="dark relative overflow-hidden page-hero">
-      <div className="deco-sun" aria-hidden="true" />
+      <div className="deco-sun" data-parallax="0.06" aria-hidden="true" />
       <div className="wrap relative section pt-20">
         <SectionLabel>{eyebrow}</SectionLabel>
         <h1 className="h1 mt-6 max-w-5xl text-reveal-words">{title}</h1>

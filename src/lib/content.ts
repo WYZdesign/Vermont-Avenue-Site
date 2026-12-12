@@ -36,6 +36,12 @@ export type Act = {
   includes: string[];
   bestFor: string[];
   image: string;
+  /**
+   * Container aspect that exactly matches the source pixels, so
+   * object-cover never crops the subject. "square" for the 1:1 artist
+   * portraits and album art, "video" for the 16:9 live video frames.
+   */
+  imageAspect: "square" | "video";
   priceFrom: number | null;
   featured?: boolean;
 };
@@ -62,6 +68,7 @@ export const acts: Act[] = [
     ],
     bestFor: ["Weddings", "Corporate events", "Private parties", "Brand activations"],
     image: "/images/deal-with-the-devil.jpg",
+    imageAspect: "square",
     priceFrom: null,
     featured: true,
   },
@@ -81,6 +88,7 @@ export const acts: Act[] = [
     ],
     bestFor: ["Weddings", "Galas", "Corporate events", "Late-night parties"],
     image: "/images/artist-ryan.jpg",
+    imageAspect: "square",
     priceFrom: null,
     featured: true,
   },
@@ -100,6 +108,7 @@ export const acts: Act[] = [
     ],
     bestFor: ["Ceremonies", "Cocktail hour", "Intimate dinners", "Proposals"],
     image: "/images/artist-sophia.jpg",
+    imageAspect: "square",
     priceFrom: null,
     featured: true,
   },
@@ -119,6 +128,7 @@ export const acts: Act[] = [
     ],
     bestFor: ["Receptions", "Restaurants", "Private dinners", "Brand events"],
     image: "/images/artist-dantes.jpg",
+    imageAspect: "square",
     priceFrom: null,
   },
   {
@@ -137,6 +147,7 @@ export const acts: Act[] = [
     ],
     bestFor: ["Cocktail hours", "Jazz nights", "Weddings", "Corporate dinners"],
     image: "/images/gallery/shared-drive/video-frames/mvi3325_001.jpg",
+    imageAspect: "video",
     priceFrom: null,
   },
   {
@@ -155,6 +166,7 @@ export const acts: Act[] = [
     ],
     bestFor: ["Receptions", "Galas", "Corporate events", "Anniversaries"],
     image: "/images/gallery/shared-drive/video-frames/p1058860_001.jpg",
+    imageAspect: "video",
     priceFrom: null,
   },
   {
@@ -173,6 +185,7 @@ export const acts: Act[] = [
     ],
     bestFor: ["Weddings", "Galas", "Fundraisers", "Holiday parties"],
     image: "/images/gallery/shared-drive/video-frames/mvi3277_001.jpg",
+    imageAspect: "video",
     priceFrom: null,
   },
   {
@@ -191,6 +204,7 @@ export const acts: Act[] = [
     ],
     bestFor: ["Headline events", "Festivals", "Galas", "Large weddings"],
     image: "/images/artist-isaiah.jpg",
+    imageAspect: "square",
     priceFrom: null,
     featured: true,
   },
@@ -374,34 +388,34 @@ export const gallery: GalleryItem[] = [
   { id: "shoot-3", type: "image", src: "/images/gallery/shoots/shoot-03-red-jacket-standing.jpg", alt: "Standing portrait in red jacket", category: "shoot", title: "Studio session" },
   { id: "shoot-4", type: "image", src: "/images/gallery/shoots/shoot-04-trumpet-closeup.jpg", alt: "Dramatic close-up of trumpet player", category: "shoot", title: "Studio session" },
   { id: "shoot-27", type: "image", src: "/images/gallery/shoots/shoot-27-trumpet-side-profile.jpg", alt: "Side profile portrait of a trumpet player", category: "shoot", title: "Studio session" },
-  { id: "shoot-21", type: "image", src: "/images/gallery/shared-drive/video-frames/img6337_001.jpg", alt: "Studio session performance shot", category: "shoot", title: "Studio session" },
+  { id: "shoot-21", type: "image", src: "/images/gallery/live-set/live-05-vocals.jpg", alt: "Vocalist at the microphone with arms open, warm club light", category: "event", title: "Live set" },
   { id: "shoot-5", type: "image", src: "/images/gallery/shoots/shoot-05-trumpet-standing.jpg", alt: "Standing portrait with trumpet", category: "shoot", title: "Studio session" },
   { id: "shoot-6", type: "image", src: "/images/gallery/shoots/shoot-06-trumpet-lowered.jpg", alt: "Standing portrait, trumpet lowered", category: "shoot", title: "Studio session" },
   { id: "shoot-26", type: "image", src: "/images/gallery/shoots/shoot-26-trombone-fullbody.jpg", alt: "Full-body portrait of a trombone player standing", category: "shoot", title: "Studio session" },
   { id: "shoot-7", type: "image", src: "/images/gallery/shoots/shoot-07-peach-dress.jpg", alt: "Standing portrait in peach dress", category: "shoot", title: "Studio session" },
   { id: "shoot-8", type: "image", src: "/images/gallery/shoots/shoot-08-black-top-jeans.jpg", alt: "Standing portrait in black top and jeans", category: "shoot", title: "Studio session" },
   { id: "shoot-25", type: "image", src: "/images/gallery/shoots/shoot-25-black-shirt-dynamic.jpg", alt: "Dynamic studio portrait in a black shirt, mid-pose", category: "shoot", title: "Studio session" },
-  { id: "shoot-17", type: "image", src: "/images/gallery/shared-drive/video-frames/angle_adrian_001.jpg", alt: "Studio session portrait, warm light", category: "shoot", title: "Studio session" },
+  { id: "shoot-17", type: "image", src: "/images/gallery/live-set/live-01-keys-player.jpg", alt: "Keys player leaning into the piano under warm stage light", category: "event", title: "Live set" },
   { id: "shoot-9", type: "image", src: "/images/gallery/shoots/shoot-09-cheetah-dress.jpg", alt: "Standing portrait in cheetah-print dress", category: "shoot", title: "Studio session" },
   { id: "shoot-28", type: "image", src: "/images/gallery/shoots/shoot-28-floral-dress-reach.jpg", alt: "Portrait in a floral dress, dynamic reach", category: "shoot", title: "Studio session" },
   { id: "shoot-10", type: "image", src: "/images/gallery/shoots/shoot-10-studio-portrait.jpg", alt: "Studio standing portrait, cream sweater", category: "shoot", title: "Studio session" },
   { id: "shoot-11", type: "image", src: "/images/gallery/shoots/shoot-11-black-dress-stool.jpg", alt: "Portrait in black dress, seated on stool", category: "shoot", title: "Studio session" },
   { id: "shoot-29", type: "image", src: "/images/gallery/shoots/shoot-29-black-dress-stool-variant.jpg", alt: "Portrait in a black dress seated on a stool", category: "shoot", title: "Studio session" },
   { id: "shoot-12", type: "image", src: "/images/gallery/shoots/shoot-12-black-dress-fullbody.jpg", alt: "Full-body standing portrait in black dress", category: "shoot", title: "Studio session" },
-  { id: "shoot-18", type: "image", src: "/images/gallery/shared-drive/video-frames/angle_benji_001.jpg", alt: "Studio session portrait", category: "shoot", title: "Studio session" },
+  { id: "shoot-18", type: "image", src: "/images/gallery/live-set/live-02-trombone.jpg", alt: "Trombone player mid-phrase in a red-lit room", category: "event", title: "Live set" },
   { id: "shoot-13", type: "image", src: "/images/gallery/shoots/shoot-13-closeup-portrait.jpg", alt: "Close-up studio portrait", category: "shoot", title: "Studio session" },
   { id: "shoot-14", type: "image", src: "/images/gallery/shoots/shoot-14-ryan-suit-headshot.jpg", alt: "Suit headshot portrait", category: "shoot", title: "Studio session" },
   { id: "shoot-15", type: "image", src: "/images/gallery/shoots/shoot-15-ryan-suit-fullbody.jpg", alt: "Full-body standing portrait in suit", category: "shoot", title: "Studio session" },
   { id: "shoot-30", type: "image", src: "/images/gallery/shoots/shoot-30-suit-hand-gesture.jpg", alt: "Standing portrait in a suit with hand gesture", category: "shoot", title: "Studio session" },
   { id: "shoot-16", type: "image", src: "/images/gallery/shoots/shoot-16-ryan-suit-seated.jpg", alt: "Smiling seated portrait in suit", category: "shoot", title: "Studio session" },
-  { id: "shoot-23", type: "image", src: "/images/gallery/shared-drive/video-frames/rehearsal_adrian1_001.jpg", alt: "Rehearsal moment", category: "shoot", title: "Rehearsal" },
+  { id: "shoot-23", type: "image", src: "/images/gallery/live-set/live-07-trombone-lead.jpg", alt: "Trombonist singing into the microphone", category: "event", title: "Live set" },
 
   // The Dante's Inferno brand assets from the shared Graphics folder
   { id: "brand-1", type: "image", src: "/images/gallery/brand-tdi-emblem.jpg", alt: "The Dante's Inferno TDI emblem", category: "brand", title: "The Dante's Inferno emblem" },
   { id: "brand-2", type: "image", src: "/images/gallery/brand-tdi-pyramid.jpg", alt: "The Dante's Inferno inverted pyramid mark", category: "brand", title: "Inverted pyramid mark" },
   { id: "brand-3", type: "image", src: "/images/gallery/brand-tdi-identity.jpg", alt: "The Dante's Inferno identity system", category: "brand", title: "Identity system" },
   { id: "brand-4", type: "image", src: "/images/gallery/brand-tdi-concepts-light.jpg", alt: "The Dante's Inferno triangle concepts", category: "brand", title: "Triangle concepts" },
-  { id: "shoot-22", type: "image", src: "/images/gallery/shared-drive/video-frames/img6337_004.jpg", alt: "Studio session performance shot", category: "shoot", title: "Studio session" },
+  { id: "shoot-22", type: "image", src: "/images/gallery/live-set/live-06-piano-backlit.jpg", alt: "Player at the keys silhouetted against warm light", category: "event", title: "Live set" },
   { id: "brand-5", type: "image", src: "/images/gallery/brand-tdi-concepts-dark.jpg", alt: "The Dante's Inferno concept exploration", category: "brand", title: "Concept exploration" },
   { id: "brand-6", type: "image", src: "/images/gallery/brand-tdi-flyer.jpg", alt: "The Dante's Inferno at the Rhythm Room, DTLA", category: "flyer", title: "Live at the Rhythm Room" },
   // Cover art
@@ -409,7 +423,7 @@ export const gallery: GalleryItem[] = [
   { id: "cover-2", type: "image", src: "/images/descent.jpg", alt: "Descent cover", category: "cover", title: "Descent" },
   { id: "cover-3", type: "image", src: "/images/grid-failure.jpg", alt: "Grid Failure cover", category: "cover", title: "Grid Failure" },
   { id: "cover-4", type: "image", src: "/images/deal-with-the-devil.jpg", alt: "Deal With the Devil cover", category: "cover", title: "Deal With the Devil" },
-  { id: "shoot-19", type: "image", src: "/images/gallery/shared-drive/video-frames/angle_candid_001.jpg", alt: "Candid studio moment", category: "shoot", title: "Studio session" },
+  { id: "shoot-19", type: "image", src: "/images/gallery/live-set/live-03-guitar.jpg", alt: "Guitarist playing under warm stage light", category: "event", title: "Live set" },
   { id: "cover-5", type: "image", src: "/images/therapy.jpg", alt: "Therapy cover", category: "cover", title: "Therapy" },
   { id: "cover-6", type: "image", src: "/images/ryan-turn-your-heart.jpg", alt: "Turn Your Heart to Mine cover", category: "cover", title: "Turn Your Heart to Mine" },
   { id: "cover-7", type: "image", src: "/images/sophia-what-you-mean-to-me.jpg", alt: "What You Mean To Me cover", category: "cover", title: "What You Mean To Me" },
@@ -417,11 +431,11 @@ export const gallery: GalleryItem[] = [
   { id: "sd-logo-1", type: "image", src: "/images/gallery/shared-drive/BD82F921-0B1A-4C4C-930F-47066ED29A19.PNG", alt: "Vermont Avenue Records logo variant", category: "brand", title: "Logo variant" },
   { id: "sd-logo-2", type: "image", src: "/images/gallery/shared-drive/23D4D93D-A3A2-4B13-9827-2CA0B06D6079.PNG", alt: "Vermont Avenue Records logo variant", category: "brand", title: "Logo variant" },
   { id: "sd-logo-3", type: "image", src: "/images/gallery/shared-drive/004BF07F-36DE-4BFA-A0BD-B808D99E80B8.PNG", alt: "Vermont Avenue Records logo variant", category: "brand", title: "Logo variant" },
-  { id: "shoot-24", type: "image", src: "/images/gallery/shared-drive/video-frames/rehearsal_benji1_001.jpg", alt: "Rehearsal moment", category: "shoot", title: "Rehearsal" },
+  { id: "shoot-24", type: "image", src: "/images/gallery/live-set/live-08-keys.jpg", alt: "Keys player at the piano in a patterned shirt", category: "event", title: "Live set" },
   { id: "sd-logo-4", type: "image", src: "/images/gallery/shared-drive/152E7178-3814-496D-B411-9020E182F452.PNG", alt: "Vermont Avenue Records logo variant", category: "brand", title: "Logo variant" },
-  { id: "sd-logo-5", type: "image", src: "/images/gallery/shared-drive/ChatGPT Image Aug 4, 2026, 11_12_10 PM.png", alt: "Vermont Avenue Records AI concept logo", category: "brand", title: "AI concept logo" },
-  { id: "sd-logo-6", type: "image", src: "/images/gallery/shared-drive/ChatGPT Image Aug 4, 2026, 11_19_51 PM.png", alt: "Vermont Avenue Records AI concept logo", category: "brand", title: "AI concept logo" },
-  { id: "sd-logo-7", type: "image", src: "/images/gallery/shared-drive/IMG_9595 2.PNG", alt: "Vermont Avenue Records street sign photo", category: "brand", title: "Street sign photo" },
+  { id: "sd-logo-5", type: "image", src: "/images/gallery/shared-drive/ai-concept-logo-1.png", alt: "Vermont Avenue Records AI concept logo", category: "brand", title: "AI concept logo" },
+  { id: "sd-logo-6", type: "image", src: "/images/gallery/shared-drive/ai-concept-logo-2.png", alt: "Vermont Avenue Records AI concept logo", category: "brand", title: "AI concept logo" },
+  { id: "sd-logo-7", type: "image", src: "/images/gallery/shared-drive/street-sign-photo.png", alt: "Vermont Avenue Records street sign photo", category: "brand", title: "Street sign photo" },
   { id: "sd-flyer-1", type: "image", src: "/images/gallery/shared-drive/Untitled-1.JPEG", alt: "Vermont Avenue Records flyer", category: "flyer", title: "Promotional flyer" },
   // Drive zip video frames - P1058860.MP4 (event content)
   { id: "vidframe-9", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_001.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
@@ -429,7 +443,7 @@ export const gallery: GalleryItem[] = [
   { id: "vidframe-11", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_003.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
   { id: "vidframe-12", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_004.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
   { id: "vidframe-13", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_005.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
-  { id: "shoot-20", type: "image", src: "/images/gallery/shared-drive/video-frames/angle_dante_001.jpg", alt: "Studio session portrait", category: "shoot", title: "Studio session" },
+  { id: "shoot-20", type: "image", src: "/images/gallery/live-set/live-04-piano.jpg", alt: "Pianist at an upright piano, backlit by warm lamps", category: "event", title: "Live set" },
   { id: "vidframe-14", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_006.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
   { id: "vidframe-15", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_007.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },
   { id: "vidframe-16", type: "image", src: "/images/gallery/shared-drive/video-frames/p1058860_008.jpg", alt: "Event performance frame", category: "event", title: "Live performance" },

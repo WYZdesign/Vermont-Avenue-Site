@@ -32,13 +32,15 @@ export default async function AboutPage() {
 
       <section className="section">
         <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] reveal-stagger">
-          <div className="duotone relative aspect-[4/5] w-full border border-[var(--line)]">
+          {/* Source is square (700x700); a square container means
+              object-cover crops nothing and nobody sits too low. */}
+          <div className="duotone relative aspect-square w-full border border-[var(--line)]">
             <Image
               src={c["about.story.image"]}
               alt="Vermont Avenue Records collective"
               fill
               sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
+              className="object-cover object-center"
             />
           </div>
           <div>
@@ -61,7 +63,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="section-tight border-y border-[var(--line)] bg-[var(--color-paper)]">
-        <div className="wrap grid gap-12 md:grid-cols-2 reveal-stagger">
+        <div className="wrap grid gap-12 md:grid-cols-2 reveal-stagger reveal">
           <div>
             <SectionLabel>The collective</SectionLabel>
             <h2 className="h3 mt-4">The players.</h2>

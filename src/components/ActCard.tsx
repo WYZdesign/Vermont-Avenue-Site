@@ -5,13 +5,16 @@ import { priceLabel, type Act } from "@/lib/content";
 export function ActCard({ act }: { act: Act }) {
   return (
     <Link href={"/services/" + act.slug} className="group card flex flex-col">
-      <div className="duotone relative aspect-[4/3] w-full">
+      {/* Container aspect matches the source pixels exactly (square
+          portraits / album art, 16:9 video frames), so object-cover
+          never crops a head, hat, or hand. */}
+      <div className={"duotone relative w-full " + (act.imageAspect === "video" ? "aspect-video" : "aspect-square")}>
         <Image
           src={act.image}
           alt={act.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover"
+          className="object-cover object-center"
         />
       </div>
       <div className="flex flex-1 flex-col p-5">

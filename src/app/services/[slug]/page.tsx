@@ -39,7 +39,7 @@ export default async function ServicePage({
   return (
     <>
       <section className="dark relative overflow-hidden page-hero">
-        <div className="deco-sun" aria-hidden="true" />
+        <div className="deco-sun" data-parallax="0.06" aria-hidden="true" />
         <div className="wrap relative grid gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
           <div className="flex flex-col justify-center">
             <SectionLabel>{act.eyebrow}</SectionLabel>
@@ -57,14 +57,18 @@ export default async function ServicePage({
               </Link>
             </div>
           </div>
-          <div className="duotone relative aspect-[4/5] w-full border border-[var(--line-invert)]">
+          {/* Aspect matches the source pixels exactly, so nothing is
+              cropped: square for portraits/album art, 16:9 for video
+              frames. Square heroes are capped so they stay in proportion
+              with the text column. */}
+          <div className={"duotone relative w-full border border-[var(--line-invert)] " + (act.imageAspect === "video" ? "aspect-video" : "aspect-square max-w-[34rem] justify-self-center lg:justify-self-end")}>
             <Image
               src={act.image}
               alt={act.name}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
+              className="object-cover object-center"
             />
           </div>
         </div>

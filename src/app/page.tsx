@@ -26,9 +26,9 @@ export default async function HomePage() {
   return (
     <>
       <section className="dark relative overflow-hidden">
-        <div className="deco-sun" aria-hidden="true" />
+        <div className="deco-sun" data-parallax="0.06" aria-hidden="true" />
         <div className="wrap relative grid min-h-[86vh] items-center gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
-          <div>
+          <div className="reveal">
             <span className="eyebrow">{c["home.hero.eyebrow"]}</span>
             <h1 className="h1 mt-6">
               <span className="block">VERMONT</span>
@@ -62,7 +62,7 @@ export default async function HomePage() {
             </dl>
           </div>
 
-          <div className="relative">
+          <div className="relative reveal">
             <div className="duotone relative aspect-square w-full border border-[var(--line-invert)]">
               <Image
                 src={c["home.hero.image"]}
@@ -70,7 +70,7 @@ export default async function HomePage() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover"
+                className="object-cover object-center"
               />
             </div>
             <div className="absolute -bottom-5 left-4 right-4 flex items-center justify-between gap-4 border border-[var(--line-invert)] bg-[rgba(11,11,11,0.92)] px-4 py-3 backdrop-blur">
@@ -86,7 +86,7 @@ export default async function HomePage() {
       <Marquee />
 
       <section className="section">
-        <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] reveal">
           <div>
             <SectionLabel>01 / The label</SectionLabel>
             <h2 className="h2 mt-5">
@@ -106,7 +106,7 @@ export default async function HomePage() {
       </section>
 
       <section className="section-tight border-y border-[var(--line)] bg-[var(--color-paper)]">
-        <div className="wrap">
+        <div className="wrap reveal">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <SectionLabel>02 / Book</SectionLabel>
@@ -116,7 +116,7 @@ export default async function HomePage() {
               All services
             </Link>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredActs.map((act) => (
               <ActCard key={act.slug} act={act} />
             ))}
@@ -125,7 +125,7 @@ export default async function HomePage() {
       </section>
 
       <section className="section">
-        <div className="wrap">
+        <div className="wrap reveal">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <SectionLabel>03 / Roster</SectionLabel>
@@ -156,7 +156,7 @@ export default async function HomePage() {
                     alt={artist.name}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
-                    className="object-cover avatar"
+                    className="object-cover object-top avatar"
                   />
                 </div>
                 <h3 className="mt-3 text-sm font-medium">{artist.name}</h3>
@@ -170,7 +170,7 @@ export default async function HomePage() {
       </section>
 
       <section className="section-tight border-y border-[var(--line)] bg-[var(--color-paper)]">
-        <div className="wrap">
+        <div className="wrap reveal">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <SectionLabel>04 / Releases</SectionLabel>
@@ -193,9 +193,11 @@ export default async function HomePage() {
       </section>
 
       <section className="dark relative overflow-hidden">
-        <div className="deco-arc -right-40 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2" aria-hidden="true" />
-        <div className="deco-arc -right-24 top-1/2 h-[22rem] w-[22rem] -translate-y-1/2" aria-hidden="true" />
-        <div className="wrap relative grid gap-12 py-20 lg:grid-cols-2 lg:py-28">
+        {/* Positioned with top calc instead of translate so the scroll
+            parallax transform never fights the centering. */}
+        <div className="deco-arc -right-40 top-[calc(50%-17rem)] h-[34rem] w-[34rem]" data-parallax="-0.04" aria-hidden="true" />
+        <div className="deco-arc -right-24 top-[calc(50%-11rem)] h-[22rem] w-[22rem]" data-parallax="-0.07" aria-hidden="true" />
+        <div className="wrap relative grid gap-12 py-20 lg:grid-cols-2 lg:py-28 reveal">
           <div className="min-w-0">
             <SectionLabel>05 / Gallery</SectionLabel>
             <h2 className="h2 mt-5">The archive.</h2>
@@ -207,7 +209,7 @@ export default async function HomePage() {
                     src={item.src}
                     alt={item.alt}
                     loading="lazy"
-                    className="w-full h-full object-cover opacity-85 transition-opacity"
+                    className="w-full h-full object-contain object-center opacity-85 transition-opacity"
                   />
                   <div className="gallery-overlay">
                     <div>
@@ -233,13 +235,14 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="relative min-w-0">
-            <div className="duotone relative aspect-[4/3] w-full border border-[var(--line-invert)]">
+            {/* Source is square; square container = zero crop. */}
+            <div className="duotone relative aspect-square w-full border border-[var(--line-invert)]">
               <Image
                 src="/images/artist-ryan.jpg"
                 alt="Vermont Avenue Records gallery"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover object-center"
               />
             </div>
             <p className="serif mt-4 text-xl text-[var(--color-sage)]">
@@ -250,7 +253,7 @@ export default async function HomePage() {
       </section>
 
       <section className="section">
-        <div className="wrap flex flex-col items-start justify-between gap-8 border border-[var(--line)] bg-[var(--color-paper)] p-8 md:flex-row md:items-center md:p-12">
+        <div className="wrap flex flex-col items-start justify-between gap-8 border border-[var(--line)] bg-[var(--color-paper)] p-8 md:flex-row md:items-center md:p-12 reveal">
           <div>
             <SectionLabel>Bookings</SectionLabel>
             <h2 className="h2 mt-4">

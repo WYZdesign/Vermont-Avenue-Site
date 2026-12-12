@@ -56,8 +56,8 @@ export default async function ServicesPage() {
       />
 
       <section className="section">
-        <div className="wrap">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
+        <div className="wrap reveal">
+          <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
             {acts.map((act) => (
               <ActCard key={act.slug} act={act} />
             ))}
@@ -66,7 +66,7 @@ export default async function ServicesPage() {
       </section>
 
       <section className="section border-y border-[var(--line)] bg-[var(--color-paper)]">
-        <div className="wrap">
+        <div className="wrap reveal">
           <SectionLabel>Pricing</SectionLabel>
           <h2 className="h2 mt-5">Transparent starting rates.</h2>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
@@ -98,7 +98,7 @@ export default async function ServicesPage() {
       </section>
 
       <section className="section-tight border-y border-[var(--line)] bg-[var(--color-paper)]">
-        <div className="wrap">
+        <div className="wrap reveal">
           <SectionLabel>How it works</SectionLabel>
           <h2 className="h2 mt-5">Simple from the first message.</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3 reveal-stagger">

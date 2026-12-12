@@ -5,6 +5,7 @@ import { Chrome } from "@/components/Chrome";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { MetaPixel } from "@/components/MetaPixel";
 import { RevealInit } from "@/components/RevealInit";
+import { ScrollFx } from "@/components/ScrollFx";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/lib/content";
@@ -119,6 +120,7 @@ export default async function RootLayout({
         <GoogleAnalytics />
         <MetaPixel />
         <RevealInit />
+        <ScrollFx />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
