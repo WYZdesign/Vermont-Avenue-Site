@@ -4,6 +4,7 @@ import { VideoEmbed } from "@/components/VideoEmbed";
 import { socialProfiles, site } from "@/lib/content";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube";
 import { GalleryContent } from "@/app/gallery/GalleryContent";
+import { LiveClips } from "@/components/LiveClips";
 
 export const revalidate = 1800;
 
@@ -80,6 +81,8 @@ export default function MediaPage() {
           </p>
         </div>
       </section>
+
+      <LiveClips />
 
       <GalleryContent />
 
