@@ -12,7 +12,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AccountPage() {
+export default async function AccountPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ paid?: string }>;
+}) {
+  const { paid } = await searchParams;
   const user = await requireUser("/account");
   const bookings = await query<Booking>(
     "select * from bookings where lower(email) = lower($1) order by created_at desc",
@@ -39,6 +44,14 @@ export default async function AccountPage() {
             <LogoutButton />
           </div>
         </div>
+
+        {paid === "1" && (
+          <p className="mt-8 border border-[var(--color-forest)] bg-[var(--color-paper)] p-5 text-sm text-[rgba(11,11,11,0.8)]">
+            <strong className="font-semibold text-forest">Payment submitted. Thank you.</strong>{" "}
+            Vermont Avenue Records confirms your payment by email once it clears. Your bookings
+            are below.
+          </p>
+        )}
 
         <h2 className="h3 mt-12">Your bookings</h2>
         {bookings.length === 0 ? (

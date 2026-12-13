@@ -78,15 +78,15 @@ export default async function ServicesPage() {
               <Link
                 key={svc.slug}
                 href={"/services/" + svc.slug}
-                className="pricing-card card flex flex-col border border-[var(--line)] bg-bone p-6"
+                className="pricing-card card group flex flex-col border border-[var(--line)] bg-bone p-6"
               >
                 <span className="text-[0.6rem] font-semibold uppercase tracking-[0.24em] card-muted">{svc.title}</span>
                 <h3 className="h3 mt-2">{svc.title}</h3>
                 <p className="mt-2 text-sm card-muted">{svc.desc}</p>
                 <div className="mt-4 space-y-2 text-sm card-muted">
-                  <p>Starting: <span className="font-semibold text-bone">${svc.pricing.starting.toLocaleString()}</span></p>
-                  <p>Hourly after: <span className="font-semibold text-bone">${svc.pricing.hourly.toLocaleString()}/hr</span></p>
-                  <p>Deposit: <span className="font-semibold text-bone">{svc.pricing.deposit}%</span></p>
+                  <p>Starting: <span className="font-semibold text-forest transition-colors group-hover:text-bone">${svc.pricing.starting.toLocaleString()}</span></p>
+                  <p>Hourly after: <span className="font-semibold text-forest transition-colors group-hover:text-bone">${svc.pricing.hourly.toLocaleString()}/hr</span></p>
+                  <p>Deposit: <span className="font-semibold text-forest transition-colors group-hover:text-bone">{svc.pricing.deposit}%</span></p>
                 </div>
                 <span className="mt-auto pt-4 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-forest)]">
                   View details →
