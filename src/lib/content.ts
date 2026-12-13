@@ -235,7 +235,7 @@ export const roster: Artist[] = [
     name: "The LA Limes",
     genre: "Jazz-Funk / Fusion",
     blurb:
-      "A jazz-funk and fusion septet with a sound built for the room. All the funk that's fit to print.",
+      "A Los Angeles jazz-funk and fusion band built around John McGrath on saxophone, with Adrian Riachta on guitar, Dante Newcombe-Kenealy on drums, Cameron Meyers on bass, Louie Zong on keys, and Marcus Torres on trombone and trumpet. Their debut album Freshly Squeezed (2025) was the first release on Vermont Avenue Records.",
     image: "/images/artist-lalimes.jpg",
     url: "https://thelalimes.bandcamp.com",
     instagram: "https://www.instagram.com/la.limes",
@@ -243,7 +243,7 @@ export const roster: Artist[] = [
   {
     name: "The Dante's Inferno",
     genre: "Fusion / Funk / Jazz",
-    blurb: "Fusion from hell, led by Dante Newcombe-Kenealy. Sharp, heavy, and alive.",
+    blurb: "An instrumental jazz-fusion quartet led by drummer Dante Newcombe-Kenealy, with Adrian Riachta on guitar, Benji Baumewerd on bass, and Louie Zong on keys. The band released three albums in 2025: Descent, Grid Failure, and Deal With the Devil.",
     image: "/images/artist-dantes.jpg",
     url: "https://tdantesinferno.bandcamp.com",
     instagram: "https://www.instagram.com/the_dantes_inferno_tdi",
@@ -251,7 +251,7 @@ export const roster: Artist[] = [
   {
     name: "Sophia Morrow",
     genre: "R&B / Neo-Soul",
-    blurb: "Silk, soul, and light. A voice that sits right in the middle of the room.",
+    blurb: "A Los Angeles singer working in neo-soul and contemporary R&B, with a voice shaped by jazz and pop. Her debut single What You Mean To Me arrived in 2025, followed by What Used to Be in 2026.",
     image: "/images/artist-sophia.jpg",
     url: "https://sophiamorrow.bandcamp.com",
     instagram: "https://www.instagram.com/so2morrowthen",
@@ -259,7 +259,7 @@ export const roster: Artist[] = [
   {
     name: "Ryan Washington",
     genre: "R&B / Soul / Vocal Jazz",
-    blurb: "Warmth you can feel. R&B, soul, and vocal jazz with a classic touch.",
+    blurb: "A Los Angeles vocalist rooted in classic R&B, soul, and vocal jazz. His singles Turn Your Heart to Mine (2025) and What Used to Be (2026) were released with the Vermont Avenue collective.",
     image: "/images/artist-ryan.jpg",
     url: "https://ryanwashington.bandcamp.com",
     instagram: "https://www.instagram.com/theemrwashington",
@@ -267,7 +267,7 @@ export const roster: Artist[] = [
   {
     name: "Isaiah Harden",
     genre: "Piano / R&B / Hip-Hop / Jazz",
-    blurb: "Keys with something to say. A pianist moving between R&B, hip-hop, jazz, and classical.",
+    blurb: "A Los Angeles pianist and keyboardist rooted in R&B, hip-hop, jazz, and classical music, drawing on Prince, Thelonious Monk, Herbie Hancock, Cedar Walton, and Aaliyah. His album Therapy (2026) features tenor saxophonist Ernie Watts.",
     image: "/images/artist-isaiah.jpg",
     url: "https://isaiahharden.bandcamp.com",
     instagram: "https://www.instagram.com/tritonefanatic",

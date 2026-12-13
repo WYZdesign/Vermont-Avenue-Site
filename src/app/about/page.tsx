@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageHero, SectionLabel } from "@/components/SectionLabel";
-import { about } from "@/lib/content";
+import { about, roster } from "@/lib/content";
 import { getContent } from "@/lib/content-db";
 
 export const metadata: Metadata = {
@@ -58,6 +58,52 @@ export default async function AboutPage() {
             <Link href="/book" className="btn mt-8 reveal">
               Work with us
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-tight">
+        <div className="wrap reveal">
+          <SectionLabel>The roster</SectionLabel>
+          <h2 className="h2 mt-5">
+            Five names
+            <br />
+            <span className="serif text-forest">on the records.</span>
+          </h2>
+          <div className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-2 reveal-stagger">
+            {roster.map((artist) => (
+              <div key={artist.name} className="border-t border-[var(--line)] pt-5">
+                <h3 className="h3">
+                  <a href={artist.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center hover:underline">
+                    {artist.name}
+                  </a>
+                </h3>
+                <p className="mt-1 text-[0.64rem] uppercase tracking-[0.14em] muted">{artist.genre}</p>
+                <p className="mt-3 max-w-prose text-sm leading-relaxed text-[rgba(11,11,11,0.72)]">
+                  {artist.blurb}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-x-6">
+                  <a
+                    href={artist.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-arrow inline-flex min-h-[44px] items-center text-[0.68rem]"
+                  >
+                    Listen on Bandcamp
+                  </a>
+                  {artist.instagram && (
+                    <a
+                      href={artist.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-arrow inline-flex min-h-[44px] items-center text-[0.68rem]"
+                    >
+                      Instagram
+                    </a>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
