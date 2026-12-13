@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { SplashGate } from "@/components/SplashGate";
 
 export function Chrome({
   header,
@@ -24,6 +25,7 @@ export function Chrome({
 
   return (
     <>
+      <SplashGate />
       {header}
       <main id="main">{children}</main>
       {footer}
