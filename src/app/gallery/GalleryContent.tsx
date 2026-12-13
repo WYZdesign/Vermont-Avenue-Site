@@ -148,7 +148,7 @@ export function GalleryContent() {
         >
           <button
             onClick={closeLightbox}
-            className="lightbox-close absolute top-4 right-4 z-10 p-2 rounded-full bg-ink/50 hover:bg-ink text-white transition-colors"
+            className="lightbox-close absolute top-4 right-4 z-10 p-2 rounded-full bg-[rgba(11,11,11,0.8)] hover:bg-ink text-white transition-colors"
             aria-label="Close"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -157,7 +157,7 @@ export function GalleryContent() {
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); navigateLightbox(-1); }}
-            className="lightbox-nav absolute left-4 z-10 p-4 rounded-full bg-ink/50 hover:bg-ink text-white transition-colors hidden sm:block"
+            className="lightbox-nav absolute left-4 z-10 p-4 rounded-full bg-[rgba(11,11,11,0.8)] hover:bg-ink text-white transition-colors hidden sm:block"
             aria-label="Previous"
           >
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -166,7 +166,7 @@ export function GalleryContent() {
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); navigateLightbox(1); }}
-            className="lightbox-nav absolute right-4 z-10 p-4 rounded-full bg-ink/50 hover:bg-ink text-white transition-colors hidden sm:block"
+            className="lightbox-nav absolute right-4 z-10 p-4 rounded-full bg-[rgba(11,11,11,0.8)] hover:bg-ink text-white transition-colors hidden sm:block"
             aria-label="Next"
           >
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

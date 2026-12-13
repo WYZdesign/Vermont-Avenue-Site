@@ -1022,10 +1022,14 @@ select.field {
 .gallery-item:hover .gallery-overlay {
   opacity: 1;
 }
+/* White caption text over a photo always sits on a flat 80% black
+   overlay: legible over any image, bright or dark, with no fade zone
+   where the text can cross into a bright area. The photo still shows
+   through at 20% behind the caption. */
 .gallery-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(11, 11, 11, 0.85), transparent 60%);
+  background: rgba(11, 11, 11, 0.8);
   opacity: 0;
   transition: opacity 0.4s var(--ease);
   display: flex;
@@ -1259,10 +1263,20 @@ footer a:hover::before {
     transform: none !important;
   }
 
-  /* Titles/categories would otherwise be hover-only and invisible on touch. */
+  /* Titles/categories would otherwise be hover-only and invisible on touch.
+     The caption is permanent here, so the 80% black is kept across the
+     text band only (full 80% over the whole tile would bury every photo
+     on phones). Text itself still sits on flat 80% black. */
   .gallery-overlay,
   .gallery-item:hover .gallery-overlay {
     opacity: 1;
+    background: linear-gradient(
+      to top,
+      rgba(11, 11, 11, 0.8) 0%,
+      rgba(11, 11, 11, 0.8) 38%,
+      rgba(11, 11, 11, 0.45) 60%,
+      rgba(11, 11, 11, 0) 84%
+    );
   }
   .gallery-overlay > div,
   .gallery-item:hover .gallery-overlay > div {
