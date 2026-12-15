@@ -1,5 +1,5 @@
 # VERMONT AVENUE RECORDS — HANDOFF
-> Updated 2026-09-26 after the client meeting and the Next.js rebuild.
+> Updated 2026-12-15. Supersedes the 2026-09-26 state below where they conflict.
 > Read this before touching the site. Ground truth beats memory.
 
 ## 1. WHAT THIS IS
@@ -12,21 +12,31 @@ Los Angeles label and live music collective. "Created by musicians, for musician
 - **Development branch:** `rebuild-nextjs` (merged into `main`)
 - **Vercel project:** `vermont-avenue-records` (`prj_F9QRKgmo04628dvowIWZp54MufIv`)
   team `wyzdesigns-projects` (`team_JGtMzamqN3UGKwL50pboI6I3`)
-- **Live:** https://vermont-avenue-records.vercel.app
-- **Stack:** Next.js 16.3.1 (App Router), React 19.2.8, Tailwind CSS v4, TypeScript.
+- **Live:** https://vermontavenuerecords.com (custom domain on Vercel;
+  `*-wyzdesigns-projects.vercel.app` aliases are SSO-protected, use the custom domain)
+- **Stack:** Next.js 16.4.5 (App Router), React 19.2.8, Tailwind CSS v4, TypeScript.
+  `npm audit --omit=dev` = 0 vulnerabilities (recheck after any dependency change;
+  16.3.1 had 5 critical RCE advisories, never run it self-hosted on Windows).
 
 The root `index.html`, `styles.css`, `script.js`, `sw.js`, `manifest.webmanifest`
 are the **legacy static site**. They are not served by Next. Leave them alone
 unless reverting. The live app is `src/`.
 
-## 2. CURRENT LIVE STATE (verified 2026-09-26)
-- Production deployment `f5f3448` = **READY**. Vercel framework is now `nextjs`.
-- `main` == `origin/main` == `f5f3448`.
-- **Custom domain attached and verified on Vercel, but DNS still points at GoDaddy.**
-  `vermontavenuerecords.com` + `www` are in the project. GoDaddy parking
-  (`76.223.105.230`, `13.248.243.5`) still serves the "Launching Soon" page.
-- GoDaddy login automation is **blocked** by their bot wall ("Your browser is a bit
-  unusual"). Credentials are in the vault, but the DNS change is a manual two-minute job.
+## 2. CURRENT LIVE STATE (verified 2026-12-15)
+- Production on Vercel project `vermont-avenue-records`. Every deploy must end at
+  `DEPLOY IS LIVE ✅` via
+  `python W:\WYZ_Command_Center\wyz_deploy_check.py <full-sha> --project vermont-avenue-records`.
+  Local build passing is not proof.
+- Custom domain is live on Vercel: apex A `216.150.1.1` + `216.150.16.1`, `www` CNAME
+  to `vercel-dns-016.com`. Nameservers remain GoDaddy (`ns33/ns34.domaincontrol.com`).
+  The old GoDaddy parking records are gone; do not re-add Website Builder/Airo records.
+- Self-hosted copy on :3211 is OFFLINE by owner order (it ran vulnerable Next 16.3.1 on
+  this Windows box). Do not restart `_ENGINE\vermont_run.py` or its watchdog without
+  explicit approval. The tunnel hostnames are not the production path.
+- Stripe is connected to Torree's account TEMPORARILY (webhook endpoint + Vercel env set
+  2026-12-12; vault keys `VERMONT_STRIPE_*`). Swap to John's account keys when his info
+  arrives, then delete the temporary endpoint. Exact steps are in the canonical handover:
+  `W:\WYZ_Command_Center\_STATE\handovers\20261210-opencode-to-claude-vermont-formatting-polish.md`.
 
 ## 3. ROUTES
 ```
@@ -42,10 +52,18 @@ unless reverting. The live app is `src/`.
 /services/quintet     Quintet
 /services/full-band   Full Band (Vermont Avenue Allstars)
 /releases             full catalog
-/live                 The Stowaway open mic
+/media                videos + photo archive (canonical; /gallery and /watch redirect here)
+/shows                live dates (reads the Postgres shows table directly)
+/live                 PARKED by owner decision 2026-12-12: intentionally 404 until show
+                      content exists. Do not build it speculatively.
+/privacy, /terms      legal pages (footer-linked)
 /book                 booking request
 /contact              contact + request
-/api/book             POST booking intake (email via Resend if configured, else test mode)
+/api/book             POST booking intake (email via Resend if configured, else stored +
+                      honest email-failed flag; never fakes success)
+/api/subscribe        POST newsletter signup
+/api/stripe/webhook   POST Stripe events (marks invoices paid; 503 until
+                      STRIPE_WEBHOOK_SECRET is set in the environment)
 /robots.txt, /sitemap.xml, /manifest.webmanifest
 ```
 
@@ -58,6 +76,9 @@ unless reverting. The live app is `src/`.
   `ReleaseCard`, `BookingForm`, `Reveal`, `SectionLabel` + `PageHero`.
 - `src/app/api/book/route.ts` — validates, honeypot, Resend email when
   `RESEND_API_KEY` + `BOOKING_TO_EMAIL` are set, otherwise logs in test mode.
+- `src/app/shows/page.tsx` queries the Postgres `shows` table directly. The old
+  NocoDB proxy (`src/app/api/noco/shows`) is deprecated and returns 410; do not wire
+  a NocoDB token into any public route.
 - `public/images/` — copied from the legacy `images/` folder. Replace with the
   Drive social content when curated.
 
