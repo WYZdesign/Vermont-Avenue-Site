@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { BookingForm } from "@/components/BookingForm";
 import { PageHero, SectionLabel } from "@/components/SectionLabel";
+import { getGalleryImages } from "@/lib/content";
+
+// Tight collage under the form cards: six different looks, no repeats.
+const COLLAGE_IDS = ["shoot-27", "shoot-20", "cover-4", "shoot-25", "vidframe-11", "brand-6"];
 
 export const metadata: Metadata = {
   title: "Book",
@@ -25,6 +30,9 @@ const steps = [
 ];
 
 export default function BookPage() {
+  const collage = COLLAGE_IDS.map((id) => getGalleryImages().find((img) => img.id === id)).filter(
+    (img): img is NonNullable<typeof img> => Boolean(img)
+  );
   return (
     <>
       <PageHero
@@ -39,7 +47,7 @@ export default function BookPage() {
         intro="Tell us the date, the room, and the feeling. We will send the right act and a clear quote."
       />
 
-      <section className="section">
+      <section className="section-tight">
         <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] reveal-stagger">
           <div className="reveal">
             <SectionLabel>How it works</SectionLabel>
@@ -71,6 +79,25 @@ export default function BookPage() {
             </div>
           </div>
         </div>
+
+        {collage.length > 0 && (
+          <div className="wrap mt-10 grid grid-cols-2 gap-2 lg:grid-cols-3 reveal">
+            {collage.map((img) => (
+              <div
+                key={img.id}
+                className="media-tone relative aspect-square overflow-hidden border border-[var(--line)]"
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-contain object-center"
+                />
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </>
   );

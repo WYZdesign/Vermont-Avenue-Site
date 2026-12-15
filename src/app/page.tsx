@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ActCard } from "@/components/ActCard";
 import { Marquee } from "@/components/Marquee";
-import { ReleaseItem } from "@/components/ReleaseItem";
+import { ReleasesGrid } from "@/components/ReleasesGrid";
 import { SectionLabel } from "@/components/SectionLabel";
 import { getContent } from "@/lib/content-db";
 import { acts, releases, roster, gallery, getGalleryImages } from "@/lib/content";
@@ -184,11 +184,10 @@ export default async function HomePage() {
               All releases
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredReleases.map((release) => (
-              <ReleaseItem key={release.url + release.cover} release={release} />
-            ))}
-          </div>
+          <ReleasesGrid
+            releases={featuredReleases}
+            className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          />
         </div>
       </section>
 

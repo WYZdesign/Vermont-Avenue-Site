@@ -6,40 +6,42 @@ import { SectionLabel } from "@/components/SectionLabel";
 import { getGalleryImages } from "@/lib/content";
 import type { GalleryItem as GalleryItemType } from "@/lib/content";
 
-const categories = [
-  "All",
-  "Shoots",
-  "Events",
-  "Social",
-  "Cover Art",
-  "Flyers & Posters",
-  "Branding",
-  "Merch",
-] as const;
+/**
+ * Collections, in display order. Only collections that actually hold
+ * images are shown; there is deliberately no "All" bucket, so the
+ * archive reads as distinct albums instead of one mixed wall.
+ */
+const COLLECTIONS: Array<{ label: string; category: GalleryItemType["category"] }> = [
+  { label: "Live Events", category: "event" },
+  { label: "Studio Shoots", category: "shoot" },
+  { label: "Album Covers", category: "cover" },
+  { label: "Flyers", category: "flyer" },
+  { label: "Brand & Logos", category: "brand" },
+  { label: "Social", category: "social" },
+  { label: "Merch", category: "merch" },
+];
 
-type Category = typeof categories[number];
-
-const categoryMap: Record<Category, GalleryItemType["category"]> = {
-  All: "cover",
-  Shoots: "shoot",
-  Events: "event",
-  Social: "social",
-  "Cover Art": "cover",
-  "Flyers & Posters": "flyer",
-  Branding: "brand",
-  Merch: "merch",
-};
+type Category = string;
 
 export function GalleryContent() {
   const allImages = getGalleryImages();
-  const [activeCategory, setActiveCategory] = useState<Category>("All");
+  const collections = COLLECTIONS.map((c) => ({
+    ...c,
+    count: allImages.filter((img) => img.category === c.category).length,
+    cover: allImages.find((img) => img.category === c.category),
+  })).filter((c) => c.count > 0);
+  const [activeCategory, setActiveCategory] = useState<Category>(
+    () => collections[0]?.label || "Live Events"
+  );
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<GalleryItemType | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const filteredImages = activeCategory === "All"
-    ? allImages
-    : allImages.filter((img) => img.category === categoryMap[activeCategory]);
+  const activeCollection =
+    collections.find((c) => c.label === activeCategory) || collections[0];
+  const filteredImages = activeCollection
+    ? allImages.filter((img) => img.category === activeCollection.category)
+    : [];
 
   const openLightbox = useCallback((item: GalleryItemType, index: number) => {
     setLightboxItem(item);
@@ -75,23 +77,47 @@ export function GalleryContent() {
   return (
     <>
       <section className="section-tight">
-        <div className="wrap flex flex-wrap gap-2" role="tablist" aria-label="Gallery categories">
-          {categories.map((label) => (
-            <button
-              key={label}
-              role="tab"
-              aria-selected={activeCategory === label}
-              aria-controls="gallery-panel"
-              onClick={() => setActiveCategory(label as Category)}
-              className={`category-filter border px-4 py-2 text-[0.62rem] uppercase tracking-[0.14em] transition-all ${
-                activeCategory === label
-                  ? "bg-ink text-white border-ink"
-                  : "bg-bone border-[var(--line)] hover:border-ink/50"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="wrap">
+          <div
+            className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+            role="tablist"
+            aria-label="Gallery collections"
+          >
+            {collections.map((c) => (
+              <button
+                key={c.label}
+                role="tab"
+                aria-selected={activeCategory === c.label}
+                aria-controls="gallery-panel"
+                onClick={() => setActiveCategory(c.label)}
+                className={`category-filter group/album min-h-[44px] border text-left transition-all ${
+                  activeCategory === c.label
+                    ? "border-[var(--color-forest)] ring-2 ring-[var(--color-forest)] ring-offset-2 ring-offset-[var(--color-bone)]"
+                    : "border-[var(--line)] hover:border-ink/50"
+                }`}
+              >
+                {c.cover && (
+                  <span className="media-tone relative block aspect-[16/10] w-full overflow-hidden">
+                    <Image
+                      src={c.cover.src}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                      className="object-contain object-center"
+                    />
+                  </span>
+                )}
+                <span className="block px-3 py-2.5">
+                  <span className="block text-[0.66rem] font-semibold uppercase tracking-[0.14em]">
+                    {c.label}
+                  </span>
+                  <span className="mt-0.5 block text-[0.62rem] uppercase tracking-[0.14em] muted">
+                    {c.count} {c.count === 1 ? "piece" : "pieces"}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -100,7 +126,8 @@ export function GalleryContent() {
           <SectionLabel>Photos</SectionLabel>
           <h2 className="h2 mt-5">The archive.</h2>
           <p className="mt-2 text-sm text-[rgba(11,11,11,0.5)]">
-            {filteredImages.length} {activeCategory === "All" ? "items" : activeCategory.toLowerCase()} found
+            {activeCollection ? activeCollection.label : ""} collection &middot;{" "}
+            {filteredImages.length} {filteredImages.length === 1 ? "piece" : "pieces"}
           </p>
           <div
             className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 reveal-stagger"

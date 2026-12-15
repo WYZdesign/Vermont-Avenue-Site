@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero, SectionLabel } from "@/components/SectionLabel";
-import { ReleaseItem } from "@/components/ReleaseItem";
+import { ReleasesGrid } from "@/components/ReleasesGrid";
 import { releases, site } from "@/lib/content";
 import { getContent } from "@/lib/content-db";
 
@@ -36,11 +36,10 @@ export default async function ReleasesPage() {
 
       <section className="section">
         <div className="wrap reveal">
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
-            {releases.map((release) => (
-              <ReleaseItem key={release.url + release.cover} release={release} />
-            ))}
-          </div>
+          <ReleasesGrid
+            releases={releases}
+            className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+          />
         </div>
       </section>
 

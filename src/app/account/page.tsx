@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdmin, requireUser } from "@/lib/auth";
 import { query } from "@/lib/db";
-import type { Booking } from "@/lib/types";
+import type { Booking, Invoice } from "@/lib/types";
+
+function money(cents: number): string {
+  return "$" + (cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2 });
+}
 import { LogoutButton } from "@/components/LogoutButton";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +25,10 @@ export default async function AccountPage({
   const user = await requireUser("/account");
   const bookings = await query<Booking>(
     "select * from bookings where lower(email) = lower($1) order by created_at desc",
+    [user.email]
+  );
+  const invoices = await query<Invoice>(
+    "select * from invoices where lower(client_email) = lower($1) order by created_at desc",
     [user.email]
   );
 
@@ -51,6 +59,45 @@ export default async function AccountPage({
             Vermont Avenue Records confirms your payment by email once it clears. Your bookings
             are below.
           </p>
+        )}
+
+        {invoices.length > 0 && (
+          <>
+            <h2 className="h3 mt-12">Your invoices</h2>
+            <ul className="mt-4 divide-y divide-[var(--line)] border border-[var(--line)]">
+              {invoices.map((invoice) => (
+                <li key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
+                  <div>
+                    <p className="text-sm font-medium">
+                      {invoice.number} · {money(invoice.amount_cents)}
+                    </p>
+                    <p className="text-xs muted">
+                      {invoice.status}
+                      {invoice.due_date ? " · due " + invoice.due_date : ""}
+                      {invoice.deposit_cents > 0
+                        ? " · deposit " + money(invoice.deposit_cents)
+                        : ""}
+                    </p>
+                  </div>
+                  {invoice.stripe_payment_link && invoice.status !== "paid" && invoice.status !== "void" && (
+                    <a
+                      href={invoice.stripe_payment_link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn min-h-[44px]"
+                    >
+                      Pay
+                    </a>
+                  )}
+                  {invoice.status === "paid" && (
+                    <span className="border border-[var(--color-forest)] px-2 py-1 text-[0.6rem] uppercase tracking-[0.16em] text-[var(--color-forest)]">
+                      Paid
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
         )}
 
         <h2 className="h3 mt-12">Your bookings</h2>

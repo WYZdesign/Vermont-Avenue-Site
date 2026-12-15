@@ -112,7 +112,8 @@ textarea {
 .display {
   font-family: var(--font-display), "Bodoni Moda", Georgia, serif;
   font-weight: 500;
-  line-height: 0.92;
+  /* 1.0 leading: tighter values clip Bodoni descenders (g, y, p). */
+  line-height: 1;
   letter-spacing: -0.01em;
 }
 
@@ -149,7 +150,7 @@ textarea {
   font-family: var(--font-display), "Bodoni Moda", Georgia, serif;
   font-weight: 500;
   font-size: clamp(3rem, 8.6vw, 7.6rem);
-  line-height: 0.86;
+  line-height: 0.98;
   letter-spacing: -0.02em;
 }
 
@@ -157,7 +158,7 @@ textarea {
   font-family: var(--font-display), "Bodoni Moda", Georgia, serif;
   font-weight: 500;
   font-size: clamp(2.1rem, 5vw, 4rem);
-  line-height: 0.95;
+  line-height: 1.02;
   letter-spacing: -0.015em;
 }
 
@@ -453,7 +454,8 @@ textarea {
 }
 
 .duotone img {
-  filter: saturate(0.15) contrast(1.1) brightness(0.95);
+  /* Resting state is full natural color. Hover desaturates (see below). */
+  filter: saturate(1.05) contrast(1.03) brightness(1);
   transition: filter 1.2s var(--ease), transform 1.2s var(--ease);
 }
 
@@ -498,29 +500,32 @@ textarea {
   100% { background-position: 200% 0; opacity: 0.12; }
 }
 
-/* Hover: restore full color, remove duotone, subtle scale.
+/* Hover: desaturate toward the green duotone, subtle scale.
    Scale is capped at 1.02 so a hover zoom never clips a subject. */
 .group:hover .duotone img {
-  filter: saturate(1.15) contrast(1.08) brightness(1.04);
+  filter: saturate(0.35) contrast(1.08) brightness(0.94);
   transform: scale(1.02);
 }
 
-.group:hover .duotone::after,
-.group:hover .duotone::before {
-  opacity: 0;
+.group:hover .duotone::after {
+  opacity: 0.5;
 }
 
 .group:hover .duotone::before {
+  opacity: 0;
   animation: none;
 }
 
 /* Focus-visible for accessibility */
 .group:focus-visible .duotone img {
-  filter: saturate(1.15) contrast(1.08) brightness(1.04);
+  filter: saturate(0.35) contrast(1.08) brightness(0.94);
   transform: scale(1.02);
 }
 
-.group:focus-visible .duotone::after,
+.group:focus-visible .duotone::after {
+  opacity: 0.5;
+}
+
 .group:focus-visible .duotone::before {
   opacity: 0;
 }
@@ -712,11 +717,12 @@ textarea {
   color: inherit;
 }
 
-/* Color-preserving tone: keep full color, desaturate roughly 30 percent. */
+/* Resting tone: barely-there sage soft-light tint, color stays true.
+   (This later block overrides the multiply 0.52 above.) */
 .duotone::after {
   background: var(--color-forest);
   mix-blend-mode: soft-light;
-  opacity: 0.18;
+  opacity: 0.1;
 }
 
 .duotone::before {
@@ -726,12 +732,12 @@ textarea {
 }
 
 /* ---------- media tone ----------
-   50% desaturated with a green split-tone at rest. On hover the image
-   snaps to full (slightly boosted) color. Images keep their true
-   proportions inside a square tile (object-contain, never cropped,
-   never stretched). The tile matte is bone paper, so the bars beside a
-   portrait or above/below a landscape read as a deliberate photo mat,
-   centered in the tile, never as empty space or a cut-off subject. */
+   Full natural color at rest. On hover the image desaturates into the
+   green split-tone. Images keep their true proportions inside a square
+   tile (object-contain, never cropped, never stretched). The tile matte
+   is bone paper, so the bars beside a portrait or above/below a
+   landscape read as a deliberate photo mat, centered in the tile,
+   never as empty space or a cut-off subject. */
 .media-tone {
   position: relative;
   overflow: hidden;
@@ -739,7 +745,7 @@ textarea {
 }
 
 .media-tone img {
-  filter: saturate(0.5) contrast(1.05);
+  filter: saturate(1.06) contrast(1.03) brightness(1);
   transition: filter 0.5s var(--ease), transform 0.6s var(--ease);
 }
 
@@ -749,20 +755,20 @@ textarea {
   inset: 0;
   background: linear-gradient(135deg, var(--color-forest) 0%, var(--color-sage) 100%);
   mix-blend-mode: soft-light;
-  opacity: 0.42;
+  opacity: 0.1;
   pointer-events: none;
   transition: opacity 0.5s var(--ease);
 }
 
 .media-tone:hover img,
 .group:hover .media-tone img {
-  filter: saturate(1.18) contrast(1.08) brightness(1.04);
+  filter: saturate(0.4) contrast(1.06) brightness(0.96);
   transform: scale(1.02);
 }
 
 .media-tone:hover::after,
 .group:hover .media-tone::after {
-  opacity: 0;
+  opacity: 0.45;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -792,7 +798,9 @@ textarea {
    ======================================================================== */
 
 /* ---------- text reveal (staggered word/char) ---------- */
-.text-reveal { overflow: hidden; }
+/* Padding trick: descenders (g, y, p) stay inside the reveal mask
+   without shifting layout (negative margin cancels the added space). */
+.text-reveal { overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
 .text-reveal > * { opacity: 0; transform: translateY(1.2em); animation: text-reveal-up 0.9s var(--ease) forwards; }
 .text-reveal-words > span { display: inline-block; }
 .text-reveal-words > span { animation-delay: calc(var(--i, 0) * 80ms); }
@@ -1293,8 +1301,9 @@ footer a:hover::before {
   display: flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
   background: radial-gradient(120% 90% at 50% 40%, #171512 0%, var(--color-ink) 60%, #060605 100%);
-  transition: opacity 1.3s var(--ease), transform 1.3s var(--ease);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
   will-change: opacity, transform;
 }
 .var-splash.is-leaving {
@@ -1311,7 +1320,7 @@ footer a:hover::before {
   height: min(92vmin, 620px);
   transform: translate(-50%, -50%);
   pointer-events: none;
-  animation: var-splash-spin 38s linear infinite;
+  animation: var-splash-spin 14s linear infinite;
 }
 .var-splash-vinyl span {
   position: absolute;
@@ -1358,6 +1367,32 @@ footer a:hover::before {
   color: var(--color-sage);
   animation: var-splash-rise 0.8s var(--ease) 0.08s both;
 }
+/* Audio equalizer bars under the wordmark (pure CSS, decorative). */
+.var-splash-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 22px;
+  margin-top: 0.4rem;
+  animation: var-splash-rise 0.8s var(--ease) 0.12s both;
+}
+.var-splash-eq span {
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to top, var(--color-forest-bright), var(--color-sage));
+  animation: var-splash-eq-bounce 0.9s ease-in-out infinite alternate;
+}
+.var-splash-eq span:nth-child(1) { height: 40%; animation-delay: 0s; }
+.var-splash-eq span:nth-child(2) { height: 85%; animation-delay: -0.25s; }
+.var-splash-eq span:nth-child(3) { height: 60%; animation-delay: -0.5s; }
+.var-splash-eq span:nth-child(4) { height: 100%; animation-delay: -0.15s; }
+.var-splash-eq span:nth-child(5) { height: 50%; animation-delay: -0.4s; }
+@keyframes var-splash-eq-bounce {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+.var-splash-eq span { transform-origin: bottom; }
+
 .var-splash-rule {
   width: min(200px, 50vw);
   height: 1px;

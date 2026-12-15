@@ -2,11 +2,24 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Release } from "@/lib/content";
 
-export function ReleaseItem({ release }: { release: Release }) {
-  const [open, setOpen] = useState(false);
+export function ReleaseItem({
+  release,
+  open,
+  onToggle,
+}: {
+  release: Release;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  // Keep the iframe mounted after first open so the close animation
+  // has something to collapse; the grid-rows wrapper handles motion.
+  const [everOpen, setEverOpen] = useState(false);
+  useEffect(() => {
+    if (open) setEverOpen(true);
+  }, [open]);
 
   return (
     <div className="group">
@@ -39,7 +52,7 @@ export function ReleaseItem({ release }: { release: Release }) {
           {release.embed && (
             <button
               type="button"
-              onClick={() => setOpen((value) => !value)}
+              onClick={onToggle}
               className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line)] px-3 py-0.5 text-[0.54rem] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-forest hover:text-bone"
               aria-expanded={open}
             >
@@ -49,17 +62,26 @@ export function ReleaseItem({ release }: { release: Release }) {
         </div>
       </div>
 
-      {open && release.embed && (
-        <div className="mt-3 border border-[var(--line)]">
-          <iframe
-            src={release.embed}
-            title={release.title + " on Bandcamp"}
-            width="100%"
-            height={release.embedType === "album" ? 470 : 120}
-            loading="lazy"
-            style={{ border: 0 }}
-            allow="autoplay; encrypted-media"
-          />
+      {release.embed && everOpen && (
+        <div
+          className={
+            "grid transition-[grid-template-rows] duration-500 ease-out " +
+            (open ? "[grid-template-rows:1fr]" : "[grid-template-rows:0fr]")
+          }
+        >
+          <div className="min-h-0 overflow-hidden">
+            <div className="mt-3 border border-[var(--line)] bg-[var(--color-paper)]">
+              <iframe
+                src={release.embed}
+                title={release.title + " on Bandcamp"}
+                width="100%"
+                height={release.embedType === "album" ? 520 : 180}
+                loading="lazy"
+                style={{ border: 0, display: "block" }}
+                allow="autoplay; encrypted-media"
+              />
+            </div>
+          </div>
         </div>
       )}
     </div>

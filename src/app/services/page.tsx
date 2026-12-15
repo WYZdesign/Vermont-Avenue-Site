@@ -57,10 +57,21 @@ export default async function ServicesPage() {
 
       <section className="section">
         <div className="wrap reveal">
-          <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4 reveal-stagger">
-            {acts.map((act) => (
-              <ActCard key={act.slug} act={act} />
-            ))}
+          {/* Six core configurations in a 3-column grid; the two flagship
+              acts (DJ + Live Combo, Full Band) run full-width below. */}
+          <div className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
+            {acts
+              .filter((act) => act.slug !== "dj-live" && act.slug !== "full-band")
+              .map((act) => (
+                <ActCard key={act.slug} act={act} />
+              ))}
+          </div>
+          <div className="mt-5 flex flex-col gap-5 reveal-stagger">
+            {acts
+              .filter((act) => act.slug === "dj-live" || act.slug === "full-band")
+              .map((act) => (
+                <ActCard key={act.slug} act={act} layout="wide" />
+              ))}
           </div>
         </div>
       </section>
