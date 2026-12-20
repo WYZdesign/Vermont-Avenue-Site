@@ -174,3 +174,23 @@ python W:\WYZ_Command_Center\wyz_deploy_check_va.py <sha>   # must say DEPLOY IS
 - Verify with `npm run build` before pushing. Vercel auto-deploys `main`.
 - Never commit secrets. Vault only.
 - Never touch the legacy static files unless intentionally reverting.
+
+## 2026-12-19 — promote-user script, backlog review
+
+Added `scripts/promote-user.mjs` (+ `npm run db:promote`) as a safe, reusable
+way to flip an existing user's role without touching their password_hash
+(unlike `db:seed`'s upsert, which would overwrite it). WYZMIND already
+promoted torree.marcel@gmail.com to "owner" directly against the DB on
+2026-12-15 (see commit f4c85a9) -- this script exists so the next role
+change (a second admin, a team member) doesn't need a raw SQL session.
+
+Reviewed the 2026-12-15 "Vermont batch" commit (f4c85a9) against Torreé's
+2026-12-13 backlog ask: it already covers the signed-in header state fix,
+the image hover flip (full color at rest, desaturate on hover), the
+services page 3-wide grid with DJ+Live Combo and Full Band as full-width
+stacked cards, the gallery split into named collections (Live Events,
+Studio Shoots, Album Covers, Flyers, Brand & Logos) with no "All" bucket,
+and the releases accordion (single player open at a time, animated in-flow
+push, confirmed no overlap). Splash screen (3-4s, branded) also already
+shipped per the same commit. Closing tasks #119-123 as done -- nothing left
+to do here from that list.
