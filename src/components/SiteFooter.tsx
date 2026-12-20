@@ -75,7 +75,7 @@ export async function SiteFooter() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="inline-flex min-h-[44px] items-center py-2 text-sm text-[rgba(244,241,232,0.66)] transition-colors hover:text-bone"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center py-2 text-sm text-[rgba(244,241,232,0.66)] transition-colors hover:text-bone"
                       {...(link.href.startsWith("http")
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}

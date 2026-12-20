@@ -65,7 +65,7 @@ export default async function ShowsPage() {
       {upcoming.length === 0 ? (
         <p className="text-sm muted reveal">
           No upcoming shows scheduled yet.{" "}
-          <Link href="/book" className="underline">Book the collective</Link> for your event.
+          <Link href="/book" className="inline-block py-1.5 underline">Book the collective</Link> for your event.
         </p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">

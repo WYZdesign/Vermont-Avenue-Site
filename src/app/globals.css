@@ -777,19 +777,9 @@ textarea {
   }
 }
 
-/* ---------- touch targets (a11y) ----------
-   Keep tappable controls at the 24px minimum on small screens. */
-@media (max-width: 640px) {
-  .link-arrow,
-  footer a,
-  footer button,
-  nav a,
-  .btn {
-    min-height: 24px;
-  }
-}
-
-/* VERMONT-A11Y: drawn star instead of a text glyph; 44px hit area for text links on phones */
+/* VERMONT-A11Y: drawn star instead of a text glyph; 44px hit area for text links on phones.
+   (The old <=640px min-height:24px override was removed: unlayered CSS beat
+   the components' Tailwind min-h-[44px] utilities and shrank footer links.) */
 .marquee-star { display: inline-block; width: 0.8em; height: 0.8em; background: currentColor; clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
 @media (max-width: 768px) { .link-arrow { display: inline-flex; align-items: center; min-height: 44px; } }
 
@@ -1269,6 +1259,26 @@ footer a:hover::before {
   .video-embed button:hover,
   .category-filter:not([aria-selected="true"]):hover {
     transform: none !important;
+  }
+
+  /* Hover desaturation must not stick after a tap on touch: images stay
+     in their resting full-color state there. */
+  .group:hover .duotone img {
+    filter: saturate(1.05) contrast(1.03) brightness(1) !important;
+  }
+  .media-tone:hover img,
+  .group:hover .media-tone img {
+    filter: saturate(1.06) contrast(1.03) brightness(1) !important;
+  }
+  .group:hover .duotone::after {
+    opacity: 0.1 !important;
+  }
+  .group:hover .duotone::before {
+    opacity: 0 !important;
+  }
+  .media-tone:hover::after,
+  .group:hover .media-tone::after {
+    opacity: 0.1 !important;
   }
 
   /* Titles/categories would otherwise be hover-only and invisible on touch.

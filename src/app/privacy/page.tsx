@@ -58,7 +58,7 @@ export default function PrivacyPage() {
           <h2 className="h3 mb-2">Contact</h2>
           <p>
             Questions about this policy? Reach us through the{" "}
-            <a href="/contact" className="underline">contact page</a>.
+            <a href="/contact" className="inline-block py-1.5 underline">contact page</a>.
           </p>
         </section>
       </div>
